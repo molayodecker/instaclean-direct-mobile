@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { AppIcon } from '@/components/ui/AppIcon';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/ui/Screen';
@@ -33,7 +33,7 @@ export default function WhatsAppInboxScreen() {
           style={styles.row}
           onPress={() => router.push(`/whatsapp/${encodeURIComponent(t.phoneE164)}`)}>
           <View style={styles.icon}>
-            <Ionicons name="logo-whatsapp" size={22} color={theme.colors.primary} />
+            <AppIcon name="whatsapp" size={22} color={theme.colors.primary} />
           </View>
           <View style={styles.main}>
             <View style={styles.top}>
@@ -44,7 +44,7 @@ export default function WhatsAppInboxScreen() {
               {t.preview}
             </AppText>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={theme.colors.textDim} />
+          <AppIcon name="chevron-forward" size={18} color={theme.colors.textDim} />
         </Pressable>
       ))}
     </Screen>

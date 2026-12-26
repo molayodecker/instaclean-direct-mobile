@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 import { layout } from '@/constants/layout';
 import { theme } from '@/constants/theme';
 
@@ -7,7 +7,9 @@ export function useResponsiveLayout() {
   const { width, height } = useWindowDimensions();
 
   return useMemo(() => {
-    const isTablet = width >= layout.tabletMinWidth;
+    const isPad = Platform.OS === 'ios' && Platform.isPad;
+    /** Full iPad width, or Stage Manager window still wide enough for tablet layout. */
+    const isTablet = width >= layout.tabletMinWidth || (isPad && width >= 600);
     const isLargeTablet = width >= layout.largeTabletMinWidth;
     const isLandscape = width > height;
     const contentMaxWidth = isLargeTablet

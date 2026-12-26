@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { AppIcon } from '@/components/ui/AppIcon';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '@/components/ui/Screen';
@@ -6,7 +6,9 @@ import { ScreenHeader, ScreenHeaderActions } from '@/components/ui/ScreenHeader'
 import { AppText } from '@/components/ui/Typography';
 import { useAuth } from '@/context/AuthContext';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
+import type { MoreMenuItem } from '@/constants/moreMenu';
 import { moreSections } from '@/constants/moreMenu';
+import { moreMenuIconAccents } from '@/constants/moreMenuIconColors';
 import { theme } from '@/constants/theme';
 
 export default function MoreScreen() {
@@ -30,7 +32,7 @@ export default function MoreScreen() {
             {user?.email ? ` · ${user.email}` : ''}
           </AppText>
         </View>
-        <Ionicons name="chevron-forward" size={20} color={theme.colors.textDim} />
+        <AppIcon name="chevron-forward" size={20} color={theme.colors.textDim} />
       </Pressable>
 
       {moreSections.map((section) => (
@@ -38,24 +40,66 @@ export default function MoreScreen() {
           <AppText variant="section">{section.title}</AppText>
           <View style={styles.grid}>
             {section.items.map((item) => (
-              <Pressable
+              <MoreMenuTile
                 key={item.label}
-                style={[styles.tile, { width: tileWidth, minHeight: isTablet ? 96 : undefined }]}
-                onPress={() => item.href && router.push(item.href)}>
-                <View style={styles.tileIcon}>
-                  <Ionicons
-                    name={item.icon as keyof typeof Ionicons.glyphMap}
-                    size={20}
-                    color={theme.colors.primary}
-                  />
-                </View>
-                <AppText variant="caption" style={styles.tileLabel}>{item.label}</AppText>
-              </Pressable>
+                item={item}
+                width={tileWidth}
+                isTablet={isTablet}
+                onPress={() => item.href && router.push(item.href)}
+              />
             ))}
           </View>
         </View>
       ))}
     </Screen>
+  );
+}
+
+function MoreMenuTile({
+  item,
+  width,
+  isTablet,
+  onPress,
+}: {
+  item: MoreMenuItem;
+  width: number;
+  isTablet: boolean;
+  onPress: () => void;
+}) {
+  const accent = moreMenuIconAccents[item.icon];
+
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed, hovered }) => [
+        styles.tile,
+        { width, minHeight: isTablet ? 96 : undefined },
+        (pressed || hovered) && styles.tileActive,
+      ]}>
+      {({ pressed, hovered }) => {
+        const active = pressed || hovered;
+        return (
+          <>
+            <View
+              style={[
+                styles.tileIcon,
+                active && { backgroundColor: accent.iconBg },
+              ]}>
+              <AppIcon
+                name={item.icon}
+                size={20}
+                color={active ? accent.icon : theme.colors.textMuted}
+              />
+            </View>
+            <AppText
+              variant="caption"
+              style={[styles.tileLabel, active && { color: accent.icon }]}>
+              {item.label}
+            </AppText>
+          </>
+        );
+      }}
+    </Pressable>
   );
 }
 
@@ -80,8 +124,6 @@ const styles = StyleSheet.create({
     padding: theme.spacing.md,
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.lg,
-    borderWidth: 1,
-    borderColor: theme.colors.cardBorder,
   },
   avatar: {
     width: 48,
@@ -91,23 +133,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: theme.colors.text, fontWeight: '700', fontSize: 16 },
+  avatarText: { color: theme.colors.accentText, fontWeight: '700', fontSize: 16 },
   profileText: { flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm },
   tile: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.cardBorder,
     padding: theme.spacing.md,
     alignItems: 'flex-start',
   },
+  tileActive: {
+    backgroundColor: theme.colors.backgroundElevated,
+  },
   tileIcon: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     borderRadius: theme.radius.sm,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.chipInactive,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: theme.spacing.sm,

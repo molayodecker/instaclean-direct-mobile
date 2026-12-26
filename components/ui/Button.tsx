@@ -42,7 +42,7 @@ export function Button({ label, onPress, variant = 'primary', style, small, disa
 const styles = StyleSheet.create({
   base: {
     borderRadius: theme.radius.md,
-    paddingVertical: 14,
+    paddingVertical: 13,
     paddingHorizontal: theme.spacing.lg,
     alignItems: 'center',
     justifyContent: 'center',
@@ -52,35 +52,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.md,
   },
   primary: {
-    backgroundColor: theme.colors.accent,
+    backgroundColor: theme.colors.primary,
   },
   outline: {
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: theme.colors.border,
     backgroundColor: 'transparent',
   },
   ghost: {
-    borderWidth: 1,
-    borderColor: theme.colors.accent,
-    backgroundColor: 'transparent',
+    backgroundColor: theme.colors.chipInactive,
   },
   disabled: {
     opacity: 0.5,
   },
   label: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 15,
+    fontWeight: '600',
   },
   primaryLabel: {
     color: theme.colors.accentText,
   },
   outlineLabel: {
     color: theme.colors.text,
-    fontWeight: '600',
   },
   ghostLabel: {
-    color: theme.colors.accent,
-    fontWeight: '600',
+    color: theme.colors.text,
   },
   smallLabel: {
     fontSize: 14,

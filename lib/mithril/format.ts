@@ -4,6 +4,14 @@ export function formatMinorAmount(amountMinor: number, currency = 'GHS') {
   return `${symbol} ${major.toLocaleString('en-GH', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 }
 
+/** Human-readable booking / payment status from API snake_case or lowercase. */
+export function formatStatusLabel(status?: string | null) {
+  if (!status) return '—';
+  return status
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 export function formatBookingWhen(scheduledDate?: string | null, scheduledTime?: string | null) {
   if (!scheduledDate && !scheduledTime) return 'Unscheduled';
   const date = scheduledDate ?? '';

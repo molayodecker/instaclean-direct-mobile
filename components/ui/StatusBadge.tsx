@@ -3,12 +3,12 @@ import { theme } from '@/constants/theme';
 
 export type BadgeTone = 'success' | 'warning' | 'muted' | 'danger' | 'info';
 
-const tones: Record<BadgeTone, { border: string; text: string }> = {
-  success: { border: theme.colors.success, text: theme.colors.success },
-  warning: { border: theme.colors.warning, text: theme.colors.warning },
-  muted: { border: theme.colors.textDim, text: theme.colors.textMuted },
-  danger: { border: theme.colors.danger, text: theme.colors.danger },
-  info: { border: theme.colors.primary, text: theme.colors.primary },
+const tones: Record<BadgeTone, { bg: string; text: string }> = {
+  success: { bg: theme.colors.successMuted, text: theme.colors.success },
+  warning: { bg: theme.colors.warningMuted, text: theme.colors.warning },
+  muted: { bg: theme.colors.borderMuted, text: theme.colors.textMuted },
+  danger: { bg: theme.colors.dangerMuted, text: theme.colors.danger },
+  info: { bg: theme.colors.infoMuted, text: theme.colors.info },
 };
 
 type StatusBadgeProps = {
@@ -19,7 +19,7 @@ type StatusBadgeProps = {
 export function StatusBadge({ label, tone = 'muted' }: StatusBadgeProps) {
   const colors = tones[tone];
   return (
-    <View style={[styles.badge, { borderColor: colors.border }]}>
+    <View style={[styles.badge, { backgroundColor: colors.bg }]}>
       <Text style={[styles.text, { color: colors.text }]}>{label}</Text>
     </View>
   );
@@ -27,13 +27,13 @@ export function StatusBadge({ label, tone = 'muted' }: StatusBadgeProps) {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: theme.radius.pill,
-    borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: theme.radius.sm,
   },
   text: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '600',
+    letterSpacing: 0.2,
   },
 });

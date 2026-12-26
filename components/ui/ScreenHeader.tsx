@@ -1,7 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { AppIcon } from '@/components/ui/AppIcon';
+import type { AppIconName } from '@/constants/appIcons';
 import { AppText } from './Typography';
 import { IconButton } from './IconButton';
 import { theme } from '@/constants/theme';
@@ -21,7 +22,7 @@ export function ScreenHeader({ title, subtitle, showBack, right }: ScreenHeaderP
       <View style={styles.left}>
         {showBack && (
           <Pressable onPress={() => router.back()} style={styles.back} hitSlop={8}>
-            <Ionicons name="chevron-back" size={24} color={theme.colors.text} />
+            <AppIcon name="chevron-back" size={24} color={theme.colors.text} />
           </Pressable>
         )}
         <View>
@@ -34,7 +35,7 @@ export function ScreenHeader({ title, subtitle, showBack, right }: ScreenHeaderP
   );
 }
 
-export function ScreenHeaderActions({ icon, onPress }: { icon: keyof typeof Ionicons.glyphMap; onPress?: () => void }) {
+export function ScreenHeaderActions({ icon, onPress }: { icon: AppIconName; onPress?: () => void }) {
   return <IconButton name={icon} onPress={onPress} />;
 }
 
@@ -57,6 +58,7 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   title: {
-    fontSize: 26,
+    fontSize: 22,
+    letterSpacing: -0.3,
   },
 });

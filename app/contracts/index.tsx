@@ -12,7 +12,11 @@ import { useAdminContracts } from '@/hooks/useMithrilAdmin';
 import { currentContractMonth, formatMinorAmount } from '@/lib/mithril';
 import { theme } from '@/constants/theme';
 
-export default function ContractsScreen() {
+type ContractsScreenProps = {
+  showBack?: boolean;
+};
+
+export default function ContractsScreen({ showBack = true }: ContractsScreenProps) {
   const router = useRouter();
   const [month, setMonth] = useState(currentContractMonth());
   const { data, isLoading, error, refetch } = useAdminContracts(month);
@@ -23,7 +27,7 @@ export default function ContractsScreen() {
       <ScreenHeader
         title="Contracts"
         subtitle={month}
-        showBack
+        showBack={showBack}
         right={<ScreenHeaderActions icon="refresh" onPress={() => refetch()} />}
       />
       <AdminOnly allowReviewers>

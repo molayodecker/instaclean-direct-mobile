@@ -19,26 +19,38 @@ export default function LiveScreen() {
     <Screen>
       <ScreenHeader
         title="Live jobs"
+        showBack
         right={
           <View style={styles.headerActions}>
-            <ScreenHeaderActions icon="map-outline" onPress={() => router.push('/dispatch-map')} />
+            <ScreenHeaderActions icon="map" onPress={() => router.push('/dispatch-map')} />
             <ScreenHeaderActions icon="refresh" onPress={() => refetch()} />
           </View>
         }
       />
       <Pressable style={styles.mapPlaceholder} onPress={() => router.push('/dispatch-map')}>
-        <AppText variant="caption" style={styles.mapLabel}>Open dispatch map · {jobs.length} live jobs</AppText>
+        <AppText variant="caption" style={styles.mapLabel}>
+          Open dispatch map · {jobs.length} live jobs
+        </AppText>
       </Pressable>
       <View style={styles.chips}>
         <Chip label={`All ${jobs.length}`} active />
       </View>
-      <QueryState loading={isLoading || isRefetching} error={error} empty={jobs.length === 0} emptyMessage="No live jobs right now." />
+      <QueryState
+        loading={isLoading || isRefetching}
+        error={error}
+        empty={jobs.length === 0}
+        emptyMessage="No live jobs right now."
+      />
       {jobs.map((j) => (
         <View key={j.bookingId} style={styles.row}>
           <View style={styles.main}>
             <AppText variant="subtitle">{j.cleanerName}</AppText>
-            <AppText variant="caption">{j.serviceName} · {j.customerName}</AppText>
-            <AppText variant="caption">{j.address ?? formatBookingWhen(j.scheduledDate, j.scheduledTime)}</AppText>
+            <AppText variant="caption">
+              {j.serviceName} · {j.customerName}
+            </AppText>
+            <AppText variant="caption">
+              {j.address ?? formatBookingWhen(j.scheduledDate, j.scheduledTime)}
+            </AppText>
           </View>
           <StatusBadge label={j.status} tone="success" />
         </View>

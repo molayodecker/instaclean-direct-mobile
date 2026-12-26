@@ -1,4 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
+import { AppIcon } from '@/components/ui/AppIcon';
+import type { AppIconName } from '@/constants/appIcons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '@/components/ui/Screen';
@@ -47,9 +48,9 @@ export default function SettingsScreen() {
       </View>
 
       <AppText variant="section">Admin tools</AppText>
-      <NavRow icon="phone-portrait" title="App update policy" sub="Load & save via Mithril" href="/app-update-policy" />
+      <NavRow icon="smartphone" title="App update policy" sub="Load & save via Mithril" href="/app-update-policy" />
       <NavRow icon="map" title="Dispatch map" sub="Live workers & bookings" href="/dispatch-map" />
-      <NavRow icon="stats-chart" title="Reports" sub="7 / 30 / 90 day summary" href="/reports" />
+      <NavRow icon="chart" title="Reports" sub="7 / 30 / 90 day summary" href="/reports" />
 
       <AppText variant="section">Account</AppText>
       <Pressable
@@ -59,7 +60,7 @@ export default function SettingsScreen() {
           router.replace('/sign-in');
         }}>
         <View style={styles.iconBox}>
-          <Ionicons name="log-out" size={20} color={theme.colors.primary} />
+          <AppIcon name="logout" size={20} color={theme.colors.primary} />
         </View>
         <View style={styles.main}>
           <AppText variant="subtitle">Sign out</AppText>
@@ -76,7 +77,7 @@ function NavRow({
   sub,
   href,
 }: {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: AppIconName;
   title: string;
   sub: string;
   href: '/app-update-policy' | '/dispatch-map' | '/reports';
@@ -85,13 +86,13 @@ function NavRow({
   return (
     <Pressable style={styles.row} onPress={() => router.push(href)}>
       <View style={styles.iconBox}>
-        <Ionicons name={icon} size={20} color={theme.colors.primary} />
+        <AppIcon name={icon} size={20} color={theme.colors.primary} />
       </View>
       <View style={styles.main}>
         <AppText variant="subtitle" style={styles.itemTitle}>{title}</AppText>
         <AppText variant="caption">{sub}</AppText>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={theme.colors.textDim} />
+      <AppIcon name="chevron-forward" size={18} color={theme.colors.textDim} />
     </Pressable>
   );
 }

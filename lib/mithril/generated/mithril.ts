@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/billing/invoices/{id}/balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask the customer to pay the unpaid invoice balance */
+        post: operations["direct.requestAdminBillingInvoiceBalance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/bookings/{id}/payment-diagnostics": {
         parameters: {
             query?: never;
@@ -64,6 +81,23 @@ export interface paths {
         };
         /** Explain payment state using local attempts and Paystack verification */
         get: operations["direct.getPaymentDiagnostics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/billing-invoices/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a custom invoice by its public token */
+        get: operations["direct.showPublicBillingInvoice"];
         put?: never;
         post?: never;
         delete?: never;
@@ -174,6 +208,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/contracts/{id}/invoices/{invoice_id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove a saved or sent invoice so the month can be invoiced again */
+        post: operations["direct.removeAdminContractInvoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/mobile/query": {
         parameters: {
             query?: never;
@@ -225,6 +276,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/whatsapp/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List WhatsApp sender lines, including Twilio and coexistence phones */
+        get: operations["direct.listAdminWhatsAppLines"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/customer-trust/{id}/actions": {
         parameters: {
             query?: never;
@@ -253,6 +321,40 @@ export interface paths {
         get: operations["direct.listAdminCleaners"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/invoices/{id}/visit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save the visit that an approved invoice will book */
+        put: operations["direct.saveAdminBillingInvoiceVisit"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/bookings/{id}/promotion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a promotion to an unpaid booking */
+        post: operations["direct.applyAdminBookingPromotion"];
         delete?: never;
         options?: never;
         head?: never;
@@ -396,6 +498,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/extra-tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List cleaning extra tasks for concierge booking */
+        get: operations["direct.listAdminExtraTasks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/payment-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit an unpaid payment request */
+        put: operations["direct.updateAdminPaymentRequest"];
+        post?: never;
+        /** Delete an unpaid payment request and email support */
+        delete: operations["direct.deleteAdminPaymentRequest"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/app-update-policy": {
         parameters: {
             query?: never;
@@ -465,6 +602,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/whatsapp/booking-offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the latest WhatsApp booking offer for a phone */
+        get: operations["direct.getAdminWhatsAppBookingOffer"];
+        put?: never;
+        /** Send a priced WhatsApp booking offer */
+        post: operations["direct.startAdminWhatsAppBookingOffer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/team": {
         parameters: {
             query?: never;
@@ -499,6 +654,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/contract-ratings/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a contract worker rating request by its public token */
+        get: operations["direct.showContractWorkerRating"];
+        put?: never;
+        /** Save the client's rating for each worker on a contract */
+        post: operations["direct.submitContractWorkerRating"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/whatsapp/messages/{id}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download WhatsApp media for one inbox message */
+        get: operations["direct.getAdminWhatsAppMedia"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/service-areas": {
         parameters: {
             query?: never;
@@ -516,6 +706,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/twilio/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Twilio's own SMS and WhatsApp message history */
+        get: operations["direct.listAdminTwilioMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/whatsapp/booking-offers/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a WhatsApp booking offer accepted and return time options */
+        post: operations["direct.acceptAdminWhatsAppBookingOffer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/contract-letters/{token}": {
         parameters: {
             query?: never;
@@ -525,6 +749,23 @@ export interface paths {
         };
         /** Read a contract letter by its public token */
         get: operations["direct.showContractLetter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/payout-name-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List payout name reviews waiting for approval */
+        get: operations["direct.listAdminPayoutNameReviews"];
         put?: never;
         post?: never;
         delete?: never;
@@ -645,7 +886,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Add a worker to a contract */
+        /** Add a worker to a contract. A phone number creates the roster record when they are not already there. */
         post: operations["direct.addAdminContractAssignment"];
         delete?: never;
         options?: never;
@@ -790,6 +1031,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/payout-name-reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read one payout name review */
+        get: operations["direct.showAdminPayoutNameReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/invoices/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send an invoice, approval request, location request, or team introduction */
+        post: operations["direct.sendAdminBillingInvoiceMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/mobile/calls/validate-booking-timeslot": {
         parameters: {
             query?: never;
@@ -835,6 +1110,23 @@ export interface paths {
         /** Create or update a payment advice */
         put: operations["direct.upsertAdminPaymentAdvice"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mobile/rpc/lookup_sign_in_account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Look up a sign-in account by email or phone without a session */
+        post: operations["mobile.lookupSignInAccount"];
         delete?: never;
         options?: never;
         head?: never;
@@ -892,6 +1184,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/worker-letters/{token}/sign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign a worker engagement as the worker */
+        post: operations["direct.signWorkerContractLetter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/mobile/guest/app-update-policy": {
         parameters: {
             query?: never;
@@ -903,6 +1212,23 @@ export interface paths {
         get: operations["mobile.getAppUpdatePolicy"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mobile/actions/worker-id-pass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Short-lived Apple Wallet pass download for the signed-in worker */
+        post: operations["mobile.workerIdPass"];
         delete?: never;
         options?: never;
         head?: never;
@@ -937,6 +1263,41 @@ export interface paths {
         put?: never;
         /** Services a provider can verify */
         post: operations["mobile.getVerificationServiceCatalog"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/bookings/{id}/google-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask the booking customer to review Instaclean on Google */
+        post: operations["direct.sendAdminBookingGoogleReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/letterhead": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the office letter */
+        get: operations["direct.showAdminLetterhead"];
+        put?: never;
+        /** Save the office letter */
+        post: operations["direct.saveAdminLetterhead"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1045,6 +1406,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/contract-letters/{token}/sign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign a service agreement as the client */
+        post: operations["direct.signContractLetter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/bookings/{id}/edit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Edit an unpaid booking without dropping its promotional discount */
+        post: operations["direct.editAdminBooking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mobile/actions/complete-my-training": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark one of the signed-in worker's courses complete */
+        post: operations["mobile.completeMyTraining"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/booking-services": {
         parameters: {
             query?: never;
@@ -1130,6 +1542,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/contracts/{id}/sign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign a service agreement for Instaclean */
+        post: operations["direct.signAdminContractLetter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/contracts/advances/pay-due": {
         parameters: {
             query?: never;
@@ -1147,6 +1576,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/mobile/voice/booking-calls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Arm a masked call for one booking
+         * @description Returns the public Twilio number the phone app should dial. The other party's number stays on the server.
+         */
+        post: operations["mobile.armBookingVoiceCall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/invoices/{id}/google-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask the invoice client to review Instaclean on Google */
+        post: operations["direct.sendAdminBillingInvoiceGoogleReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/worker-loan-requests/{id}": {
         parameters: {
             query?: never;
@@ -1158,6 +1624,40 @@ export interface paths {
         get: operations["direct.showAdminWorkerLoanRequest"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/contracts/{id}/letters/save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Save the client service agreement without sending it */
+        post: operations["direct.saveAdminContractLetter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/billing-invoices/{token}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a custom invoice or request a change */
+        post: operations["direct.decidePublicBillingInvoice"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1268,6 +1768,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/cleaner-application-drafts/completion-offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** WhatsApp the next unfinished accounts a GHS 25 completion offer */
+        post: operations["direct.sendAccountCompletionOffers"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/worker-loans/summary": {
         parameters: {
             query?: never;
@@ -1313,6 +1830,23 @@ export interface paths {
         put?: never;
         /** Verify Paystack payment and mark the booking paid */
         post: operations["direct.verifyBookingPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/payout-name-reviews/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve or reject a payout name that does not match the account */
+        post: operations["direct.reviewAdminPayoutName"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1490,6 +2024,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/whatsapp/coexistence/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync WhatsApp Business app contacts and chat history */
+        post: operations["direct.syncAdminWhatsAppCoexistence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/invoices/{token}": {
         parameters: {
             query?: never;
@@ -1535,6 +2086,60 @@ export interface paths {
         put?: never;
         /** Record an operations action on a cleaner health case */
         post: operations["direct.recordAdminCleanerHealthAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/promotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active promotions concierge can attach to a booking */
+        get: operations["direct.listAdminPromotions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/pay/{token}/stripe-checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start Stripe Checkout for a public payment request
+         * @description Hosted Stripe Checkout accepts cards and Apple Pay. The request stays in GHS; Stripe charges the converted USD amount. A paid request cannot be paid again.
+         */
+        post: operations["direct.checkoutPublicPaymentRequestStripe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/invoices/{id}/cash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record cash received against an invoice booking */
+        post: operations["direct.recordAdminBillingInvoiceCash"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1746,6 +2351,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/contracts/{id}/assignments/{assignment_id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove a worker when no advance, payday, or invoice includes them */
+        post: operations["direct.removeAdminContractAssignment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/mobile/guest/calls/get-location-current-time": {
         parameters: {
             query?: never;
@@ -1757,6 +2379,40 @@ export interface paths {
         put?: never;
         /** Local time and same-day cutoff for a timezone, without a signed-in user */
         post: operations["mobile.getLocationTimeGuest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/whatsapp/booking-offers/{id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create the booking at the chosen time and assign the nearest cleaner */
+        post: operations["direct.scheduleAdminWhatsAppBookingOffer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/whatsapp/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create a customer account for a WhatsApp number */
+        post: operations["direct.createAdminWhatsAppCustomer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1792,6 +2448,23 @@ export interface paths {
         put?: never;
         /** Send an SMS to the open WhatsApp thread phone */
         post: operations["direct.sendAdminWhatsAppSms"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/visit-hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Billable visit length from bedrooms, bathrooms, and the service limits */
+        get: operations["direct.adminVisitHours"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2003,6 +2676,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/cleaner-applications/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline a cleaner application */
+        post: operations["direct.rejectCleanerApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/contracts/{id}": {
         parameters: {
             query?: never;
@@ -2032,6 +2722,23 @@ export interface paths {
         put?: never;
         /** Hire a matched candidate */
         post: operations["direct.hireMatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/payment-requests/{id}/cash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record an unpaid payment request as cash received */
+        post: operations["direct.recordAdminPaymentRequestCash"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2106,6 +2813,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/billing-invoices/{token}/location": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Share the service address for a custom invoice */
+        post: operations["direct.sharePublicBillingInvoiceLocation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/billing/payment-requests/{id}/retry": {
         parameters: {
             query?: never;
@@ -2140,6 +2864,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/cleaner-applications/{id}/request-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask an applicant for more information */
+        post: operations["direct.requestCleanerApplicationInfo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/mobile/guest/calls/get-active-pricing-rule": {
         parameters: {
             query?: never;
@@ -2168,6 +2909,23 @@ export interface paths {
         put?: never;
         /** Reschedule a booking from Direct operations */
         post: operations["direct.rescheduleAdminBooking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mobile/actions/list-my-training": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Training assigned to the signed-in worker */
+        post: operations["mobile.listMyTraining"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2276,6 +3034,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/direct/admin/billing/invoices/{id}/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save the proposed team on a custom invoice */
+        put: operations["direct.setAdminBillingInvoiceTeam"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/pay/{token}/stripe-confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a payment request paid after Stripe Checkout */
+        post: operations["direct.confirmPublicPaymentRequestStripe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/direct/admin/whatsapp/send": {
         parameters: {
             query?: never;
@@ -2287,6 +3079,57 @@ export interface paths {
         put?: never;
         /** Send a WhatsApp session message from ops */
         post: operations["direct.sendAdminWhatsAppMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mobile/actions/recommend-worker-training": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recommend a catalog course for a co-worker on the signed-in lead's team */
+        post: operations["mobile.recommendWorkerTraining"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/office-letters/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Save a drafted office letter */
+        post: operations["direct.updateAdminOfficeLetter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mobile/actions/my-worker-id": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Signed-in worker's public ID card */
+        post: operations["mobile.myWorkerId"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2321,6 +3164,58 @@ export interface paths {
         put?: never;
         /** Assign an available vetted worker to an urgent-help or replacement request */
         post: operations["direct.assignAdminServiceRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/office-letters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List drafted office letters */
+        get: operations["direct.listAdminOfficeLetters"];
+        put?: never;
+        /** Save a new office letter */
+        post: operations["direct.createAdminOfficeLetter"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/billing/invoices/{id}/booking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create the booking for an approved invoice */
+        post: operations["direct.createAdminBillingInvoiceBooking"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/contracts/{id}/google-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask the contract client to review Instaclean on Google */
+        post: operations["direct.sendAdminContractGoogleReview"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2372,6 +3267,23 @@ export interface paths {
         get: operations["direct.showBooking"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/direct/admin/contracts/{id}/worker-rating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask the contract client to rate their worker on WhatsApp */
+        post: operations["direct.sendAdminContractWorkerRating"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2477,6 +3389,8 @@ export interface components {
             invoiceNo?: string | null;
             month: string;
             monthLabel: string;
+            /** @enum {string|null} */
+            paymentRequestStatus?: "unpaid" | "paid" | "unsent" | null;
             /** @enum {string} */
             status: "not_invoiced" | "not_yet_due" | "saved" | "sent_email" | "sent_whatsapp";
         };
@@ -2624,6 +3538,9 @@ export interface components {
             displayLabel: string;
             /** Format: date-time */
             lastAt: string;
+            lastDirection?: string | null;
+            /** Format: date-time */
+            lastInbound?: string | null;
             phoneE164: string;
             preview: string;
             /** Format: uuid */
@@ -2640,6 +3557,7 @@ export interface components {
             turnoverGuestCheckoutAt?: string | null;
             bookingSource?: string | null;
             extraTaskIds?: string[] | null;
+            housekeeper?: components["schemas"]["DirectHousekeeperCheckout"];
             /** @description Per-booking intent key reused across retries */
             idempotencyKey?: string;
             /** Format: date-time */
@@ -2678,9 +3596,16 @@ export interface components {
             homeSize?: string | null;
             /** Format: uuid */
             propertyId?: string | null;
+            familyCare?: components["schemas"]["DirectFamilyCareCheckout"];
             address: string;
+            /**
+             * @description When false, booking cover is omitted from the price and the saved booking. Defaults to true.
+             * @default true
+             */
+            includeBookingCover: boolean;
             /** @default true */
             bookingForSelf: boolean;
+            petCare?: components["schemas"]["DirectPetCareCheckout"];
             /** @default false */
             requiresKeyOrAccessCode: boolean;
             durationAdjustment?: number | null;
@@ -2747,6 +3672,19 @@ export interface components {
             currency: string;
             outstandingMinor: number;
         };
+        /** DirectAdminOfficeLetterList */
+        DirectAdminOfficeLetterList: {
+            letters: components["schemas"]["DirectAdminOfficeLetter"][];
+            limit: number;
+            page: number;
+            total: number;
+            totalPages: number;
+        };
+        /** VoiceBookingCallResponse */
+        VoiceBookingCallResponse: {
+            /** @example +233200000099 */
+            dialNumber: string;
+        };
         /** DirectAdminMatchRequest */
         DirectAdminMatchRequest: {
             /** Format: uuid */
@@ -2769,6 +3707,15 @@ export interface components {
             label: string;
             /** @enum {string} */
             role: "admin" | "reviewer";
+        };
+        /** DirectAdminCleanerApplicationDraftCounts */
+        DirectAdminCleanerApplicationDraftCounts: {
+            all: number;
+            steps: components["schemas"]["DirectAdminCleanerApplicationDraftStepCount"][];
+        };
+        /** DirectContractWorkerRatingSubmitRequest */
+        DirectContractWorkerRatingSubmitRequest: {
+            ratings: components["schemas"]["DirectContractWorkerRatingInput"][];
         };
         /** DirectAdminContractPaydayRequest */
         DirectAdminContractPaydayRequest: {
@@ -2796,6 +3743,14 @@ export interface components {
             verificationRequired: boolean;
             verificationStage: string | null;
         };
+        /** DirectAdminCleanerApplicationWeekday */
+        DirectAdminCleanerApplicationWeekday: {
+            available: boolean;
+            /** @enum {string} */
+            day: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
+            end: string | null;
+            start: string | null;
+        };
         /** DirectBookingDetailResponse */
         DirectBookingDetailResponse: {
             address: string;
@@ -2821,7 +3776,7 @@ export interface components {
         };
         /** DirectAdminContractLetterResult */
         DirectAdminContractLetterResult: {
-            channel: string;
+            channel: string | null;
             letterNo: string;
             sent: boolean;
             viewUrl: string;
@@ -2834,6 +3789,12 @@ export interface components {
         /** DirectAdminCleanerApplicationListResponse */
         DirectAdminCleanerApplicationListResponse: {
             applications: components["schemas"]["DirectAdminCleanerApplication"][];
+            counts: components["schemas"]["DirectAdminCleanerApplicationStatusCounts"];
+            directoryTotal: number;
+            limit: number;
+            page: number;
+            total: number;
+            totalPages: number;
         };
         /** DirectAdminPaymentAdviceLine */
         DirectAdminPaymentAdviceLine: {
@@ -2891,6 +3852,29 @@ export interface components {
         DirectAdminReportsSummaryResponse: {
             summary: components["schemas"]["DirectAdminReportsSummary"];
         };
+        /** MobileWorkerIdCardResponse */
+        MobileWorkerIdCardResponse: {
+            data: {
+                active: boolean;
+                backgroundCleared: boolean;
+                idNumber: string;
+                memberSince?: string | null;
+                name: string;
+                photoUrl?: string | null;
+                role: string;
+                statusLabel: string;
+                verifyUrl: string;
+            };
+        };
+        /** DirectAdminPaymentRequestCash */
+        DirectAdminPaymentRequestCash: {
+            reference?: string | null;
+            /**
+             * @description Deposit slip or MoMo transaction. Omit both fields when there is no reference.
+             * @enum {string|null}
+             */
+            referenceKind?: "deposit_slip" | "momo" | null;
+        };
         /** DirectAdminContractWorkerLetterRecord */
         DirectAdminContractWorkerLetterRecord: {
             channel?: string | null;
@@ -2915,6 +3899,10 @@ export interface components {
             status: string;
             /** Format: uuid */
             workerId: string;
+        };
+        /** DirectAdminBillingInvoiceTeamRequest */
+        DirectAdminBillingInvoiceTeamRequest: {
+            workers: components["schemas"]["DirectAdminBillingInvoiceWorker"][];
         };
         /** DirectBookingCleanerListResponse */
         DirectBookingCleanerListResponse: {
@@ -2966,6 +3954,23 @@ export interface components {
         DirectBookingListResponse: {
             bookings: components["schemas"]["DirectBookingDetailResponse"][];
         };
+        /** DirectAdminPayoutNameReviewList */
+        DirectAdminPayoutNameReviewList: {
+            reviews: components["schemas"]["DirectAdminPayoutNameReview"][];
+        };
+        /** DirectAdminOfficeLetter */
+        DirectAdminOfficeLetter: {
+            body: string | null;
+            clientAddress: string | null;
+            clientName: string | null;
+            fromAddress: string | null;
+            fromName: string | null;
+            /** Format: uuid */
+            id: string;
+            letterhead: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         /** DirectBookingPriceResponse */
         DirectBookingPriceResponse: {
             bookingCoverMajor: number;
@@ -3000,6 +4005,8 @@ export interface components {
             weeklyAdvanceMinor?: number | null;
             /** Format: uuid */
             workerId?: string;
+            workerName?: string | null;
+            workerPhone?: string | null;
         };
         /** DirectAdminNotificationSendResponse */
         DirectAdminNotificationSendResponse: {
@@ -3080,7 +4087,13 @@ export interface components {
         };
         /** DirectAdminCleanerApplicationDraftListResponse */
         DirectAdminCleanerApplicationDraftListResponse: {
+            counts: components["schemas"]["DirectAdminCleanerApplicationDraftCounts"];
+            directoryTotal: number;
             drafts: components["schemas"]["DirectAdminCleanerApplicationDraft"][];
+            limit: number;
+            page: number;
+            total: number;
+            totalPages: number;
         };
         /** DirectAdminNotificationDeliveryListResponse */
         DirectAdminNotificationDeliveryListResponse: {
@@ -3166,8 +4179,18 @@ export interface components {
             placementOptIn: boolean;
             placementStatus: string;
             rating: number | null;
+            specialties: string[];
             /** Format: uuid */
             userId: string;
+        };
+        /** DirectAdminBillingInvoiceWorker */
+        DirectAdminBillingInvoiceWorker: {
+            name: string;
+            role: string;
+        };
+        /** DirectPublicBillingInvoiceLocationRequest */
+        DirectPublicBillingInvoiceLocationRequest: {
+            address: string;
         };
         /** DirectAdminUpdateBookingStatusRequest */
         DirectAdminUpdateBookingStatusRequest: {
@@ -3180,6 +4203,7 @@ export interface components {
             billingContact?: string | null;
             clauses: components["schemas"]["DirectAdminContractLetterClause"][];
             clientName: string;
+            counterpartySignature?: components["schemas"]["DirectContractLetterSignature"] | null;
             currency: string;
             email?: string | null;
             /** Format: date */
@@ -3187,10 +4211,13 @@ export interface components {
             /** @enum {string|null} */
             kind?: "client" | "worker" | null;
             letterNo: string;
+            /** @description Line under the Instaclean name on this letter */
+            letterhead?: string | null;
             monthlyFeeMinor: number;
             monthlyPayMinor?: number | null;
             phone?: string | null;
             preamble: string;
+            providerSignature?: components["schemas"]["DirectContractLetterSignature"] | null;
             roleLabel?: string | null;
             /** Format: date */
             startOn: string;
@@ -3239,6 +4266,17 @@ export interface components {
         /** DirectBookingCategoriesResponse */
         DirectBookingCategoriesResponse: {
             categories: components["schemas"]["DirectBookingCategory"][];
+        };
+        /** DirectAdminWhatsAppBookingOfferRequest */
+        DirectAdminWhatsAppBookingOfferRequest: {
+            address: string;
+            amountMinor: number;
+            /** Format: uuid */
+            customerUserId: string;
+            durationHours?: number | null;
+            latitude?: number | null;
+            longitude?: number | null;
+            serviceId: number;
         };
         /** DirectAdminContractDetail */
         DirectAdminContractDetail: {
@@ -3310,6 +4348,27 @@ export interface components {
         MobileExtraTaskCatalogResponse: {
             data: components["schemas"]["MobileExtraTaskCatalogItem"][];
         };
+        /** DirectAdminWhatsAppBookingOffer */
+        DirectAdminWhatsAppBookingOffer: {
+            address?: string;
+            amountMinor: number;
+            /** Format: uuid */
+            bookingId?: string | null;
+            cleanerName?: string | null;
+            currency: string;
+            /** Format: uuid */
+            customerUserId?: string;
+            /** Format: uuid */
+            offerId: string;
+            phoneE164?: string;
+            reply?: string | null;
+            scheduledDate?: string | null;
+            scheduledTime?: string | null;
+            serviceId?: number;
+            serviceName?: string;
+            slots?: components["schemas"]["DirectAdminWhatsAppBookingOfferSlot"][];
+            status: string;
+        };
         /** DirectWorkerLoanCreateRequest */
         DirectWorkerLoanCreateRequest: {
             amountMinor: number;
@@ -3333,6 +4392,14 @@ export interface components {
             pricing_mode?: string | null;
             task_id?: string | null;
             title?: string | null;
+        };
+        /** DirectContractLetterSignature */
+        DirectContractLetterSignature: {
+            /** @description PNG data URL drawn by the signer */
+            signature: string;
+            /** Format: date-time */
+            signedAt: string;
+            signerName: string;
         };
         /** DirectAdminCleanerHealthListResponse */
         DirectAdminCleanerHealthListResponse: {
@@ -3359,6 +4426,7 @@ export interface components {
         /** DirectBookingService */
         DirectBookingService: {
             category: string;
+            categoryId?: number | null;
             description?: string | null;
             durationIncrementHours: number;
             features?: string[] | null;
@@ -3369,6 +4437,19 @@ export interface components {
             priceGhs: number;
             specialtySlug: string | null;
             weight?: number;
+        };
+        /** DirectAdminGoogleReviewResult */
+        DirectAdminGoogleReviewResult: {
+            /** @enum {string} */
+            channel: "whatsapp" | "sms" | "email" | "facebook";
+            ok: boolean;
+            sent: boolean;
+            shareUrl?: string | null;
+        };
+        /** DirectAdminApplyBookingPromotionRequest */
+        DirectAdminApplyBookingPromotionRequest: {
+            /** @description Active promotion. Checked against this customer before the visit total changes. */
+            promotionSlug: string;
         };
         /** DirectAdminWhatsAppMessageListResponse */
         DirectAdminWhatsAppMessageListResponse: {
@@ -3430,6 +4511,12 @@ export interface components {
                 title: string;
             }[];
         };
+        /** DirectAdminWhatsAppBookingOfferScheduleRequest */
+        DirectAdminWhatsAppBookingOfferScheduleRequest: {
+            /** Format: date */
+            scheduledDate: string;
+            scheduledTime: string;
+        };
         /**
          * PendingBookingForEditRows
          * @description Rows returned when mobile.rpc calls get_pending_booking_for_edit.
@@ -3452,6 +4539,8 @@ export interface components {
             direction: "inbound" | "outbound";
             /** Format: uuid */
             id: string;
+            mediaCount?: number;
+            mediaKind?: string | null;
             phoneE164: string;
             /** Format: uuid */
             sentByUserId?: string | null;
@@ -3523,6 +4612,19 @@ export interface components {
             booking_cover: boolean;
             extra_task_ids: string[];
         };
+        /**
+         * DirectAdminPromotion
+         * @description An active promotion concierge can attach to a booking.
+         */
+        DirectAdminPromotion: {
+            channel: string;
+            headline: string;
+            maxDurationHours?: number | null;
+            requiresNewCustomer: boolean;
+            slug: string;
+            type: string;
+            value: number;
+        };
         /** DirectAdminNotificationTargetListResponse */
         DirectAdminNotificationTargetListResponse: {
             targets: components["schemas"]["DirectAdminNotificationTarget"][];
@@ -3556,6 +4658,11 @@ export interface components {
             netMinor: number;
             workerName: string;
         };
+        /** DirectAdminGoogleReviewRequest */
+        DirectAdminGoogleReviewRequest: {
+            /** @enum {string} */
+            channel: "whatsapp" | "sms" | "email" | "facebook";
+        };
         /**
          * MobileAppUpdatePolicyResponse
          * @description Maybe-single policy. data is the one matching row, or null when that app has no row.
@@ -3570,6 +4677,23 @@ export interface components {
             /** @example 2026-10 */
             month?: string;
         };
+        /**
+         * DirectPetCareCheckout
+         * @description One-time Pet Sitting, Dog Walking, or Feeding / Check-in list-price visit. Mithril prices this with compute_pet_care_pricing.
+         */
+        DirectPetCareCheckout: {
+            /** @enum {string} */
+            carePackage: "hours_2" | "hours_4" | "hours_8" | "overnight" | "hours_24" | "custom" | "min_30" | "min_60";
+            customVisitMajor?: number | null;
+            /** @default false */
+            extraAttention: boolean;
+            /** @enum {string} */
+            frequency: "once";
+            /** @default false */
+            medicationRequired: boolean;
+            petCount: number;
+            selectedDayCount?: number | null;
+        };
         /** DirectAdminLiveJobTracking */
         DirectAdminLiveJobTracking: {
             accuracy?: number | null;
@@ -3583,6 +4707,12 @@ export interface components {
         DirectAdminDispatchMapResponse: {
             cleaners: components["schemas"]["DirectAdminDispatchMapCleaner"][];
             customerBookings: components["schemas"]["DirectAdminDispatchMapBooking"][];
+        };
+        /** DirectPublicBillingInvoiceDecisionRequest */
+        DirectPublicBillingInvoiceDecisionRequest: {
+            /** @enum {string} */
+            decision: "approve" | "changes";
+            note?: string | null;
         };
         /** DirectAdminPromotionCode */
         DirectAdminPromotionCode: {
@@ -3656,6 +4786,14 @@ export interface components {
             cleanerId: string;
             durationHours: number;
             extraTaskIds?: string[] | null;
+            familyCare?: components["schemas"]["DirectFamilyCareCheckout"];
+            housekeeper?: components["schemas"]["DirectHousekeeperCheckout"];
+            /**
+             * @description When false, booking cover is omitted from the price. Defaults to true.
+             * @default true
+             */
+            includeBookingCover: boolean;
+            petCare?: components["schemas"]["DirectPetCareCheckout"];
             /**
              * @description Repeat schedule. Omit for a one-time visit.
              * @enum {string|null}
@@ -3702,14 +4840,20 @@ export interface components {
             billingContact?: string | null;
             clauses: components["schemas"]["DirectAdminContractLetterClause"][];
             clientName: string;
+            counterpartySignature?: components["schemas"]["DirectContractLetterSignature"] | null;
             currency: string;
+            /** @description True when this agreement uses edited wording */
+            customWording?: boolean;
             email?: string | null;
             /** Format: date */
             issuedOn: string;
             letterNo?: string | null;
+            /** @description Line under the Instaclean name on this letter */
+            letterhead?: string | null;
             monthlyFeeMinor: number;
             phone?: string | null;
             preamble: string;
+            providerSignature?: components["schemas"]["DirectContractLetterSignature"] | null;
             /** Format: date */
             startOn: string;
             workers: components["schemas"]["DirectAdminContractLetterWorker"][];
@@ -3803,6 +4947,12 @@ export interface components {
             /** @enum {string} */
             status: "triaging" | "matching" | "resolved" | "cancelled";
         };
+        /** DirectAdminPayoutNameReviewDecision */
+        DirectAdminPayoutNameReviewDecision: {
+            /** @enum {string} */
+            decision: "approve" | "reject";
+            reviewNotes?: string | null;
+        };
         /** DirectAdminCustomerListResponse */
         DirectAdminCustomerListResponse: {
             customers: components["schemas"]["DirectAdminCustomer"][];
@@ -3858,6 +5008,26 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        /**
+         * DirectFamilyCareCheckout
+         * @description Child Care or Senior Care day-rate visit. Monthly plans use the fixed package fee for Monday–Friday. weekdays lists optional weekend days or the weekly/custom days.
+         */
+        DirectFamilyCareCheckout: {
+            /** @default false */
+            appointments: boolean;
+            /** @enum {string} */
+            carePackage: "half_day" | "full_day" | "experienced" | "negotiable";
+            childCount: number;
+            customDailyMajor?: number | null;
+            /** @default false */
+            errands: boolean;
+            /** @enum {string} */
+            frequency: "once" | "daily" | "weekly" | "monthly" | "custom";
+            /** @default false */
+            mobility: boolean;
+            selectedDayCount?: number | null;
+            weekdays?: ("mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun")[];
+        };
         /** DirectAdminJobInvoiceLine */
         DirectAdminJobInvoiceLine: {
             days?: number | null;
@@ -3878,21 +5048,55 @@ export interface components {
         DirectContractLetterList: {
             letters: components["schemas"]["DirectContractLetter"][];
         };
+        /** DirectAdminCleanerApplicationDraftStepCount */
+        DirectAdminCleanerApplicationDraftStepCount: {
+            count: number;
+            step: number;
+        };
         /** DirectAdminContractWriteRequest */
         DirectAdminContractWriteRequest: {
             billingContact?: string | null;
             email?: string | null;
+            includeInvoices?: boolean | null;
             /** @enum {string} */
             kind: "company" | "person";
+            /** @description Edited letter wording. Null restores the standard wording. */
+            letterContent?: components["schemas"]["DirectAdminContractLetterWording"] | null;
+            /** @description One extra sentence added to the service agreement */
+            letterNote?: string | null;
             monthlyFeeMinor: number;
             name: string;
             phone?: string | null;
             /** Format: uuid */
             placementId?: string | null;
+            /** Format: date */
+            startOn?: string | null;
+        };
+        /** DirectAdminWhatsAppLineListResponse */
+        DirectAdminWhatsAppLineListResponse: {
+            lines: components["schemas"]["DirectAdminWhatsAppLine"][];
+        };
+        /** MobileTrainingAssignment */
+        MobileTrainingAssignment: {
+            /** Format: date-time */
+            assignedAt: string;
+            /** Format: date-time */
+            completedAt?: string | null;
+            courseKey: string;
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            reason: "performance" | "employer";
+            /** @enum {string} */
+            status: "assigned" | "completed";
+            summary: string;
+            title: string;
         };
         /** DirectAdminContractLetterRecord */
         DirectAdminContractLetterRecord: {
             channel?: string | null;
+            clientSigned: boolean;
+            clientSignerName?: string | null;
             /** Format: uuid */
             id: string;
             /** Format: date */
@@ -3901,6 +5105,10 @@ export interface components {
             /** @enum {string} */
             status: "saved" | "sent_email" | "sent_whatsapp";
             viewUrl: string;
+        };
+        /** DirectPublicPaymentStripeConfirmRequest */
+        DirectPublicPaymentStripeConfirmRequest: {
+            sessionId: string;
         };
         /** DirectAdminCleanerHealthCaseAction */
         DirectAdminCleanerHealthCaseAction: {
@@ -3926,6 +5134,28 @@ export interface components {
         /** DirectAdminAppUpdatePolicySaveResponse */
         DirectAdminAppUpdatePolicySaveResponse: {
             policy: components["schemas"]["DirectAdminAppUpdatePolicy"];
+        };
+        /** DirectAccountCompletionOfferResponse */
+        DirectAccountCompletionOfferResponse: {
+            /** @description Numbers that could not be reached */
+            failed: number;
+            /** @description WhatsApp messages sent on this click */
+            offered: number;
+            /** @description Open drafts with a phone that still have not been offered */
+            remaining: number;
+        };
+        /** DirectAdminContractLetterWording */
+        DirectAdminContractLetterWording: {
+            clauses: {
+                body: string;
+                title: string;
+            }[];
+            preamble: string;
+        };
+        /** DirectAdminWhatsAppCustomerRequest */
+        DirectAdminWhatsAppCustomerRequest: {
+            name: string;
+            phoneE164: string;
         };
         /** MobileVerificationServiceCatalogResponse */
         MobileVerificationServiceCatalogResponse: {
@@ -3960,6 +5190,7 @@ export interface components {
             hourlyRateGhs: number;
             /** Format: uuid */
             id: string;
+            kycReviewAnswer: string | null;
             kycStatus: string;
             name: string;
             phone: string | null;
@@ -3968,14 +5199,41 @@ export interface components {
             /** Format: uuid */
             userId: string | null;
         };
+        /** DirectAdminCleanerApplicationKyc */
+        DirectAdminCleanerApplicationKyc: {
+            applicantId: string | null;
+            /** Format: date-time */
+            completedAt: string | null;
+            documentTypes: string[];
+            levelName: string | null;
+            reviewAnswer: string | null;
+            reviewReason: string | null;
+            reviewStatus: string | null;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            /** @enum {string} */
+            source: "kyc_profiles" | "cleaner_applications";
+            status: string;
+            /** Format: date-time */
+            submittedAt: string | null;
+        };
         /** DirectAdminWalletCreditRequest */
         DirectAdminWalletCreditRequest: {
             amountMinor: number;
             notes?: string | null;
         };
+        /** MobileTrainingAssignmentResponse */
+        MobileTrainingAssignmentResponse: {
+            data: {
+                assignment: components["schemas"]["MobileTrainingAssignment"];
+            };
+        };
         /** DirectPublicPaymentRequest */
         DirectPublicPaymentRequest: {
             amountMinor: number;
+            /** @description US-dollar cents Stripe would charge for this cedis amount. */
+            cardAmountMinor?: number | null;
+            cardCurrency?: string | null;
             currency: string;
             customerName: string;
             description: string;
@@ -4001,6 +5259,10 @@ export interface components {
             ok: boolean;
             sent: boolean;
         };
+        /** DirectAdminCleanerApplicationFeedbackRequest */
+        DirectAdminCleanerApplicationFeedbackRequest: {
+            feedback?: string | null;
+        };
         /** MobileExtraTaskLaborRequest */
         MobileExtraTaskLaborRequest: {
             p_cleaner_id?: string | null;
@@ -4016,6 +5278,71 @@ export interface components {
             label: string;
             points: number;
         };
+        /** DirectAdminBillingInvoiceBalanceResponse */
+        DirectAdminBillingInvoiceBalanceResponse: {
+            /** @enum {string|null} */
+            approvalRequestedChannel?: "whatsapp" | "sms" | "email" | null;
+            publicToken?: string;
+            /** Format: date */
+            scheduledDate?: string | null;
+            /**
+             * @description Optional legacy value; payment advice uses the tax form instead
+             * @enum {string|null}
+             */
+            formType?: "w8ben" | "1099" | null;
+            billToAddress?: string | null;
+            /** @enum {string} */
+            approvalStatus?: "draft" | "awaiting_approval" | "approved" | "changes_requested";
+            proposedWorkers?: {
+                name: string;
+                role: string;
+            }[];
+            /** Format: date-time */
+            approvalRequestedAt?: string | null;
+            /** @enum {string|null} */
+            invoiceSentChannel?: "whatsapp" | "sms" | "email" | null;
+            billToEmail?: string | null;
+            /** Format: date */
+            issuedOn?: string;
+            viewUrl?: string | null;
+            serviceAddress?: string | null;
+            /** Format: date-time */
+            teamSentAt?: string | null;
+            /** @enum {string|null} */
+            locationRequestedChannel?: "whatsapp" | "sms" | "email" | null;
+            serviceId?: number | null;
+            /** Format: date-time */
+            locationRequestedAt?: string | null;
+            /** Format: uuid */
+            bookingId?: string | null;
+            /** Format: date-time */
+            invoiceSentAt?: string | null;
+            /** Format: uuid */
+            id: string;
+            totalMinor: number;
+            /** Format: date-time */
+            updatedAt?: string | null;
+            adjustmentMinor?: number;
+            currency?: string;
+            durationHours?: number | null;
+            invoiceNo: string;
+            remainingMinor: number;
+            /** @enum {string|null} */
+            teamSentChannel?: "whatsapp" | "sms" | "email" | null;
+            lines?: components["schemas"]["DirectAdminJobInvoiceLine"][];
+            billToName?: string;
+            signatoryRole?: string | null;
+            subtotalMinor?: number;
+            paymentRequest: components["schemas"]["DirectAdminPaymentRequest"];
+            paidMinor: number;
+            /** Format: date-time */
+            approvedAt?: string | null;
+            billToPhone?: string | null;
+            scheduledTime?: string | null;
+            approvalNote?: string | null;
+            notes?: string | null;
+            project?: string;
+        };
         /** MobileExtraTaskLaborResponse */
         MobileExtraTaskLaborResponse: {
             data: components["schemas"]["MobileExtraTaskLaborQuote"][];
@@ -4024,10 +5351,26 @@ export interface components {
         DirectAdminPlacementsResponse: {
             placements: components["schemas"]["DirectAdminPlacement"][];
         };
+        /** DirectAdminExtraTaskList */
+        DirectAdminExtraTaskList: {
+            tasks: components["schemas"]["DirectAdminExtraTask"][];
+        };
         /** DirectAdminReviewsListResponse */
         DirectAdminReviewsListResponse: {
             reviews: components["schemas"]["DirectAdminReview"][];
             stats: components["schemas"]["DirectAdminReviewStats"];
+        };
+        /** MobileTrainingListResponse */
+        MobileTrainingListResponse: {
+            data: {
+                assignments: components["schemas"]["MobileTrainingAssignment"][];
+            };
+        };
+        /** DirectAdminCleanerApplicationDecisionResponse */
+        DirectAdminCleanerApplicationDecisionResponse: {
+            adminFeedback?: string | null;
+            /** @enum {string} */
+            status: "rejected" | "requested_info";
         };
         /** DirectAdminJobInvoiceUpsertRequest */
         DirectAdminJobInvoiceUpsertRequest: {
@@ -4062,6 +5405,19 @@ export interface components {
             model: string;
             response_format: string;
             temperature: number;
+        };
+        /** DirectAdminCleanerApplicationStatusCounts */
+        DirectAdminCleanerApplicationStatusCounts: {
+            all: number;
+            approved: number;
+            pending: number;
+            rejected: number;
+            requested_info: number;
+        };
+        /** MobileCompleteTrainingRequest */
+        MobileCompleteTrainingRequest: {
+            /** Format: uuid */
+            id: string;
         };
         /** DirectAdminReviewStats */
         DirectAdminReviewStats: {
@@ -4110,10 +5466,18 @@ export interface components {
         /** DirectAdminBookingListResponse */
         DirectAdminBookingListResponse: {
             bookings: components["schemas"]["DirectAdminBooking"][];
+            total: number;
+            limit: number;
+            offset: number;
         };
         /** DirectAdminPaymentRequest */
         DirectAdminPaymentRequest: {
             amountMinor: number;
+            /** Format: uuid */
+            bookingId?: string | null;
+            cashReference?: string | null;
+            /** @enum {string|null} */
+            cashReferenceKind?: "deposit_slip" | "momo" | null;
             /** @enum {string|null} */
             channel?: "whatsapp" | "sms" | null;
             /** Format: date-time */
@@ -4132,6 +5496,8 @@ export interface components {
             /** Format: date-time */
             paidAt?: string | null;
             payUrl: string;
+            /** @enum {string|null} */
+            paymentMethod?: "paystack" | "stripe" | "cash" | null;
             phone: string;
             publicToken: string;
             remindIfUnpaid: boolean;
@@ -4146,9 +5512,18 @@ export interface components {
             /** @enum {string} */
             status: "unpaid" | "paid";
         };
+        /** DirectPublicPaymentStripeCheckoutRequest */
+        DirectPublicPaymentStripeCheckoutRequest: {
+            email?: string | null;
+        };
         /** DirectAdminPaymentRequestCreate */
         DirectAdminPaymentRequestCreate: {
             amountMinor: number;
+            /**
+             * Format: uuid
+             * @description When set, a successful payment marks this booking paid. The amount must match the booking total.
+             */
+            bookingId?: string | null;
             customerName: string;
             /** Format: uuid */
             customerUserId?: string | null;
@@ -4163,13 +5538,116 @@ export interface components {
              */
             remindIfUnpaid: boolean;
         };
+        /** DirectPublicPaymentStripeCheckout */
+        DirectPublicPaymentStripeCheckout: {
+            checkoutUrl: string;
+        };
+        /** DirectPublicBillingInvoice */
+        DirectPublicBillingInvoice: {
+            adjustmentMinor: number;
+            approvalNote?: string | null;
+            /** @enum {string} */
+            approvalStatus: "draft" | "awaiting_approval" | "approved" | "changes_requested";
+            billToAddress?: string | null;
+            billToName: string;
+            currency: string;
+            invoiceNo: string;
+            invoiceSent: boolean;
+            /** Format: date */
+            issuedOn: string;
+            lines: components["schemas"]["DirectAdminJobInvoiceLine"][];
+            locationRequested: boolean;
+            notes?: string | null;
+            project: string;
+            proposedWorkers: components["schemas"]["DirectAdminBillingInvoiceWorker"][];
+            serviceAddress?: string | null;
+            signatoryRole?: string | null;
+            subtotalMinor: number;
+            teamSent: boolean;
+            totalMinor: number;
+        };
         /** DirectServiceRequestListResponse */
         DirectServiceRequestListResponse: {
             requests: components["schemas"]["DirectServiceRequestItem"][];
         };
+        /** DirectAdminBillingInvoiceMessageResponse */
+        DirectAdminBillingInvoiceMessageResponse: {
+            /** @enum {string|null} */
+            approvalRequestedChannel?: "whatsapp" | "sms" | "email" | null;
+            publicToken: string;
+            /** Format: date */
+            scheduledDate?: string | null;
+            /**
+             * @description Optional legacy value; payment advice uses the tax form instead
+             * @enum {string|null}
+             */
+            formType?: "w8ben" | "1099" | null;
+            billToAddress?: string | null;
+            /** @enum {string} */
+            approvalStatus: "draft" | "awaiting_approval" | "approved" | "changes_requested";
+            proposedWorkers: {
+                name: string;
+                role: string;
+            }[];
+            /** Format: date-time */
+            approvalRequestedAt?: string | null;
+            /** @enum {string|null} */
+            invoiceSentChannel?: "whatsapp" | "sms" | "email" | null;
+            billToEmail?: string | null;
+            /** Format: date */
+            issuedOn: string;
+            viewUrl?: string | null;
+            serviceAddress?: string | null;
+            /** Format: date-time */
+            teamSentAt?: string | null;
+            /** @enum {string|null} */
+            locationRequestedChannel?: "whatsapp" | "sms" | "email" | null;
+            serviceId?: number | null;
+            /** Format: date-time */
+            locationRequestedAt?: string | null;
+            /** Format: uuid */
+            bookingId?: string | null;
+            /** Format: date-time */
+            invoiceSentAt?: string | null;
+            /** @enum {string} */
+            channel: "whatsapp" | "sms" | "email";
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            purpose: "invoice" | "approval" | "location" | "team";
+            totalMinor: number;
+            /** Format: date-time */
+            updatedAt?: string | null;
+            adjustmentMinor: number;
+            currency: string;
+            durationHours?: number | null;
+            invoiceNo: string;
+            remainingMinor: number;
+            /** @enum {string|null} */
+            teamSentChannel?: "whatsapp" | "sms" | "email" | null;
+            lines: components["schemas"]["DirectAdminJobInvoiceLine"][];
+            billToName: string;
+            signatoryRole?: string | null;
+            subtotalMinor: number;
+            sent: boolean;
+            paidMinor: number;
+            /** Format: date-time */
+            approvedAt?: string | null;
+            billToPhone?: string | null;
+            scheduledTime?: string | null;
+            approvalNote?: string | null;
+            notes?: string | null;
+            project: string;
+        };
         /** DirectPublicPaymentVerifyRequest */
         DirectPublicPaymentVerifyRequest: {
             reference: string;
+        };
+        /** DirectContractWorkerRating */
+        DirectContractWorkerRating: {
+            clientName: string;
+            complete: boolean;
+            workers: components["schemas"]["DirectContractWorkerRatingWorker"][];
         };
         /** DirectAdminServiceArea */
         DirectAdminServiceArea: {
@@ -4250,6 +5728,12 @@ export interface components {
             /** Format: uuid */
             userId?: string | null;
         };
+        /** MobileWorkerIdPassResponse */
+        MobileWorkerIdPassResponse: {
+            data: {
+                url: string;
+            };
+        };
         /** MobileManageExtraTasksRequest */
         MobileManageExtraTasksRequest: {
             action?: string | null;
@@ -4304,6 +5788,14 @@ export interface components {
             severity: "yellow" | "red";
             status: string;
         };
+        /** DirectAdminPayoutNameReviewDecisionResponse */
+        DirectAdminPayoutNameReviewDecisionResponse: {
+            /** Format: uuid */
+            id: string;
+            namesMatch: boolean;
+            recipientCreated: boolean;
+            status: string;
+        };
         /** DirectAdminBillingInvoiceUpsertRequest */
         DirectAdminBillingInvoiceUpsertRequest: {
             adjustmentMinor: number;
@@ -4329,9 +5821,29 @@ export interface components {
             project: string;
             signatoryRole?: string | null;
         };
+        /** DirectAdminTwilioMessageLogResponse */
+        DirectAdminTwilioMessageLogResponse: {
+            messages: components["schemas"]["DirectAdminTwilioMessage"][];
+            nextPageToken?: string | null;
+        };
         /** DirectVerifyPaymentRequest */
         DirectVerifyPaymentRequest: {
             reference?: string | null;
+        };
+        /** DirectContractWorkerRatingWorker */
+        DirectContractWorkerRatingWorker: {
+            comment: string | null;
+            name: string;
+            rating: number | null;
+            /** Format: uuid */
+            workerId: string;
+        };
+        /** MobileRecommendTrainingRequest */
+        MobileRecommendTrainingRequest: {
+            /** @enum {string} */
+            courseKey: "job-quality" | "punctuality" | "customer-care" | "safety";
+            /** Format: uuid */
+            workerUserId: string;
         };
         /** DirectAdminPayoutsSummary */
         DirectAdminPayoutsSummary: {
@@ -4341,6 +5853,13 @@ export interface components {
             paidThisWeekMinor?: number;
             pendingCount?: number;
             pendingMinor?: number;
+        };
+        /** DirectContractWorkerRatingInput */
+        DirectContractWorkerRatingInput: {
+            comment?: string | null;
+            rating: number;
+            /** Format: uuid */
+            workerId: string;
         };
         /** DirectAdminCleanerHealthCase */
         DirectAdminCleanerHealthCase: {
@@ -4376,6 +5895,14 @@ export interface components {
             rating?: number | null;
             specialties?: string[] | null;
             verified?: boolean | null;
+        };
+        /** DirectAdminPaymentRequestUpdate */
+        DirectAdminPaymentRequestUpdate: {
+            amountMinor: number;
+            customerName: string;
+            description: string;
+            email?: string | null;
+            phone: string;
         };
         /**
          * BookingPaymentSnapshotRows
@@ -4440,36 +5967,87 @@ export interface components {
             /** @description Optional customer note stored on the cancelled booking */
             cancellationReason?: string | null;
         };
+        /** VoiceBookingCallRequest */
+        VoiceBookingCallRequest: {
+            /** Format: uuid */
+            bookingId: string;
+            /** @enum {string|null} */
+            contactRole?: "customer" | "site" | null;
+        };
         /** DirectAdminChefIntakesResponse */
         DirectAdminChefIntakesResponse: {
             enquiries: components["schemas"]["DirectAdminChefIntake"][];
         };
+        /** DirectAdminWhatsAppBookingOfferSlot */
+        DirectAdminWhatsAppBookingOfferSlot: {
+            date?: string;
+            index?: number;
+            label?: string;
+            time?: string;
+        };
         /** DirectAdminBillingInvoice */
         DirectAdminBillingInvoice: {
-            adjustmentMinor: number;
-            billToAddress?: string | null;
-            billToEmail?: string | null;
-            billToName: string;
-            billToPhone?: string | null;
-            currency: string;
+            /** @enum {string|null} */
+            approvalRequestedChannel?: "whatsapp" | "sms" | "email" | null;
+            publicToken: string;
+            /** Format: date */
+            scheduledDate?: string | null;
             /**
              * @description Optional legacy value; payment advice uses the tax form instead
              * @enum {string|null}
              */
             formType?: "w8ben" | "1099" | null;
-            /** Format: uuid */
-            id: string;
-            invoiceNo: string;
+            billToAddress?: string | null;
+            /** @enum {string} */
+            approvalStatus: "draft" | "awaiting_approval" | "approved" | "changes_requested";
+            proposedWorkers: {
+                name: string;
+                role: string;
+            }[];
+            /** Format: date-time */
+            approvalRequestedAt?: string | null;
+            /** @enum {string|null} */
+            invoiceSentChannel?: "whatsapp" | "sms" | "email" | null;
+            billToEmail?: string | null;
             /** Format: date */
             issuedOn: string;
-            lines: components["schemas"]["DirectAdminJobInvoiceLine"][];
-            notes?: string | null;
-            project: string;
-            signatoryRole?: string | null;
-            subtotalMinor: number;
+            viewUrl?: string | null;
+            serviceAddress?: string | null;
+            /** Format: date-time */
+            teamSentAt?: string | null;
+            /** @enum {string|null} */
+            locationRequestedChannel?: "whatsapp" | "sms" | "email" | null;
+            serviceId?: number | null;
+            /** Format: date-time */
+            locationRequestedAt?: string | null;
+            /** Format: uuid */
+            bookingId?: string | null;
+            /** Format: date-time */
+            invoiceSentAt?: string | null;
+            /** Format: uuid */
+            id: string;
             totalMinor: number;
             /** Format: date-time */
             updatedAt?: string | null;
+            adjustmentMinor: number;
+            currency: string;
+            durationHours?: number | null;
+            invoiceNo: string;
+            remainingMinor: number;
+            /** @enum {string|null} */
+            teamSentChannel?: "whatsapp" | "sms" | "email" | null;
+            lines: components["schemas"]["DirectAdminJobInvoiceLine"][];
+            billToName: string;
+            signatoryRole?: string | null;
+            subtotalMinor: number;
+            paidMinor: number;
+            /** Format: date-time */
+            approvedAt?: string | null;
+            billToPhone?: string | null;
+            scheduledTime?: string | null;
+            approvalNote?: string | null;
+            notes?: string | null;
+            project: string;
         };
         /** DirectHelperListResponse */
         DirectHelperListResponse: {
@@ -4481,6 +6059,22 @@ export interface components {
             assignmentId: string;
             /** Format: date */
             weekOn: string;
+        };
+        /**
+         * DirectAdminEditBookingRequest
+         * @description Update an unpaid booking. Extra-task hours are added to the room visit, then the existing promotional discount is applied again.
+         */
+        DirectAdminEditBookingRequest: {
+            address?: string;
+            extraTaskIds?: string[] | null;
+            specialInstructions?: string | null;
+        };
+        /** DirectAdminWhatsAppLine */
+        DirectAdminWhatsAppLine: {
+            /** @enum {string} */
+            channel: "twilio" | "coexistence";
+            name: string;
+            phone: string;
         };
         /** DirectCreatePlacementRequest */
         DirectCreatePlacementRequest: {
@@ -4506,6 +6100,21 @@ export interface components {
         DirectAdminWorkerWallet: {
             balanceMinor?: number | null;
             currency: string;
+        };
+        /** DirectAdminLetterhead */
+        DirectAdminLetterhead: {
+            /** @description Letter text */
+            body: string | null;
+            /** @description Client address */
+            clientAddress: string | null;
+            /** @description Name in the Client address */
+            clientName: string | null;
+            /** @description From address */
+            fromAddress: string | null;
+            /** @description Name in the From address */
+            fromName: string | null;
+            /** @description Line under the Instaclean name */
+            letterhead: string | null;
         };
         /** DirectAdminTeamMember */
         DirectAdminTeamMember: {
@@ -4575,6 +6184,16 @@ export interface components {
             endedOn?: string | null;
             /** Format: uuid */
             id: string;
+            /**
+             * @description Set when the worker was added but their number is not on WhatsApp.
+             * @enum {string|null}
+             */
+            notificationError?: "not_on_whatsapp" | null;
+            notified?: boolean | null;
+        };
+        /** DirectAdminPromotionList */
+        DirectAdminPromotionList: {
+            promotions: components["schemas"]["DirectAdminPromotion"][];
         };
         /** DirectAdminServiceAreaListResponse */
         DirectAdminServiceAreaListResponse: {
@@ -4584,16 +6203,27 @@ export interface components {
         DirectAdminAssistedBookingRequest: {
             address: string;
             adminNote?: string | null;
+            /** @description When set with bedrooms, the database computes durationHours and homeSize. */
+            bathrooms?: number | null;
+            /** @description When set with bathrooms, the database computes durationHours and homeSize. */
+            bedrooms?: number | null;
             /** Format: uuid */
             cleanerId: string;
             consentConfirmed: boolean;
             customDates?: string[] | null;
             /** Format: uuid */
             customerUserId: string;
-            durationHours: number;
+            /** @description Used only when bedrooms and bathrooms are omitted. Room counts replace this value. */
+            durationHours?: number | null;
+            /** @description Cleaning extra tasks. Catalog hours are added to the room visit before pricing. */
+            extraTaskIds?: string[] | null;
+            /** @description Legacy room summary. Replaced by the database when bedrooms and bathrooms are sent. */
+            homeSize?: string | null;
             /** @description Stable per-intent key. Retries with the same key return the same booking or booking series. */
             idempotencyKey?: string | null;
             occurrenceCount?: number | null;
+            /** @description Optional active promotion. Checked against this customer and applied to the first visit. */
+            promotionSlug?: string | null;
             /** @enum {string|null} */
             recurrenceInterval?: "daily" | "weekly" | "bi_weekly" | "monthly" | "quarterly" | "annually" | null;
             /**
@@ -4629,6 +6259,14 @@ export interface components {
             p_lat: number;
             p_lng: number;
         };
+        /**
+         * DirectAdminVisitHours
+         * @description Visit length computed by direct_visit_hours.
+         */
+        DirectAdminVisitHours: {
+            durationHours: number;
+            homeSize: string;
+        };
         /** MobileAvailableTimeslotsRequest */
         MobileAvailableTimeslotsRequest: {
             p_booking_date: string;
@@ -4661,6 +6299,48 @@ export interface components {
             sendNotifications: boolean;
             /** Format: uuid */
             workerUserId: string;
+        };
+        /** DirectAdminExtraTask */
+        DirectAdminExtraTask: {
+            hours: number;
+            id: string;
+            label: string;
+        };
+        /** DirectAdminPayoutNameReview */
+        DirectAdminPayoutNameReview: {
+            accountName?: string | null;
+            cleanerName?: string | null;
+            /** Format: date-time */
+            createdAt?: string | null;
+            /** Format: uuid */
+            id: string;
+            maskedAccount?: string | null;
+            namesMatch: boolean;
+            payoutType?: string;
+            profileName?: string | null;
+            purpose?: string;
+            reviewNotes?: string | null;
+            /** Format: date-time */
+            reviewedAt?: string | null;
+            /** @enum {string} */
+            status: "pending" | "approved" | "rejected";
+            submittedName?: string | null;
+            /** Format: uuid */
+            userId: string;
+        };
+        /** DirectAdminTwilioMessage */
+        DirectAdminTwilioMessage: {
+            body?: string | null;
+            dateCreated?: string | null;
+            dateSent?: string | null;
+            direction?: string | null;
+            errorCode?: number | null;
+            errorMessage?: string | null;
+            from?: string | null;
+            numSegments?: string | null;
+            sid: string;
+            status?: string | null;
+            to?: string | null;
         };
         /** DirectAdminContractList */
         DirectAdminContractList: {
@@ -4729,6 +6409,26 @@ export interface components {
              */
             subscriptionId?: string | null;
         };
+        /** DirectAdminBillingInvoiceVisitRequest */
+        DirectAdminBillingInvoiceVisitRequest: {
+            durationHours: number;
+            /** Format: date */
+            scheduledDate: string;
+            scheduledTime: string;
+            serviceId: number;
+        };
+        /** DirectAdminBillingInvoiceCashRequest */
+        DirectAdminBillingInvoiceCashRequest: {
+            amountMinor: number;
+            cashReference?: string | null;
+            /** @enum {string|null} */
+            cashReferenceKind?: "deposit_slip" | "momo" | null;
+            /**
+             * Format: uuid
+             * @description Reuse for retries. Required when no cash reference is supplied.
+             */
+            idempotencyKey?: string;
+        };
         /** DirectAdminServiceRequestMutationResponse */
         DirectAdminServiceRequestMutationResponse: {
             /** Format: uuid */
@@ -4793,6 +6493,13 @@ export interface components {
             changedAt?: string | null;
             stage: string;
         };
+        /** DirectAdminCleanerApplicationGuarantor */
+        DirectAdminCleanerApplicationGuarantor: {
+            label: string;
+            name: string | null;
+            phone: string | null;
+            relationship: string | null;
+        };
         /**
          * MobileReplaceCleanerWeekdayBlocksRequest
          * @description Weekdays the signed-in worker does not work. 0 is Sunday through 6 Saturday. An empty array clears every block.
@@ -4815,6 +6522,19 @@ export interface components {
         MobileAiMatchSettingsResponse: {
             data: components["schemas"]["MobileAiMatchSettings"];
         };
+        /**
+         * DirectHousekeeperCheckout
+         * @description One-time Housekeeper visit. Mithril prices this with compute_housekeeper_pricing. The customer budget is the payable amount.
+         */
+        DirectHousekeeperCheckout: {
+            budgetMajor: number;
+            durationHours?: number | null;
+            /** @enum {string} */
+            frequency: "once";
+            selectedDayCount?: number | null;
+            /** @enum {string} */
+            visitLength: "half_day" | "full_day" | "custom" | "live_in";
+        };
         /** DirectAdminCashPayoutRequest */
         DirectAdminCashPayoutRequest: {
             amountMinor: number;
@@ -4822,26 +6542,36 @@ export interface components {
         };
         /** DirectAdminCleanerApplicationDetail */
         DirectAdminCleanerApplicationDetail: {
+            additionalSkills: string[];
             adminFeedback: string | null;
             applicantBio: string | null;
+            availabilityStart: string | null;
+            availableDays: string[];
             bio: string | null;
             certifications: string[];
+            clientDescription: string | null;
             /** Format: date-time */
             createdAt: string | null;
             email: string | null;
+            guarantors: components["schemas"]["DirectAdminCleanerApplicationGuarantor"][];
+            hasCleaningExperience: boolean | null;
             hourlyRateGhs: number;
             hoursPerWeek: string | null;
             /** Format: uuid */
             id: string;
+            kyc: components["schemas"]["DirectAdminCleanerApplicationKyc"];
             kycStatus: string;
             languages: string[];
             name: string;
             phone: string | null;
+            preferredShifts: string[];
+            previousEmployers: string | null;
             serviceAreas: string[];
             skills: string[];
             status: string;
             /** Format: uuid */
             userId: string | null;
+            weeklyAvailability: components["schemas"]["DirectAdminCleanerApplicationWeekday"][];
             yearsOfExperience: string | null;
         };
         /** DirectRefundRequestResponse */
@@ -4854,13 +6584,16 @@ export interface components {
         /** DirectAdminBooking */
         DirectAdminBooking: {
             customerPhone?: string | null;
+            serviceCategory?: string | null;
             /** Format: date-time */
             cleanerAcceptedAt?: string | null;
             timezone?: string | null;
             /** Format: date */
             scheduledDate?: string | null;
+            extraTaskIds?: string[] | null;
             /** Format: date-time */
             assignmentHoldUntil?: string | null;
+            promotionDiscountMinor?: number | null;
             customerEmail?: string | null;
             cleanerEmail?: string | null;
             /** Format: uuid */
@@ -4898,7 +6631,18 @@ export interface components {
             canRecordCashPayout: boolean;
             serviceName: string;
             scheduledTime?: string | null;
+            promotionSlug?: string | null;
             canChangeStatus: boolean;
+        };
+        /** DirectContractLetterSignRequest */
+        DirectContractLetterSignRequest: {
+            /** @description PNG data URL drawn by the signer */
+            signature: string;
+            signerName: string;
+        };
+        /** VoiceBookingCallError */
+        VoiceBookingCallError: {
+            error: string;
         };
         /** DirectAdminChefIntake */
         DirectAdminChefIntake: {
@@ -4936,6 +6680,7 @@ export interface components {
             turnoverGuestCheckoutAt?: string | null;
             bookingSource?: string | null;
             extraTaskIds?: string[] | null;
+            housekeeper?: components["schemas"]["DirectHousekeeperCheckout"];
             /** @description Required replacement intent key reused across retries */
             idempotencyKey: string;
             /** Format: date-time */
@@ -4971,9 +6716,16 @@ export interface components {
             homeSize?: string | null;
             /** Format: uuid */
             propertyId?: string | null;
+            familyCare?: components["schemas"]["DirectFamilyCareCheckout"];
             address: string;
+            /**
+             * @description When false, booking cover is omitted from the price and the saved booking. Defaults to true.
+             * @default true
+             */
+            includeBookingCover: boolean;
             /** @default true */
             bookingForSelf: boolean;
+            petCare?: components["schemas"]["DirectPetCareCheckout"];
             /** @default false */
             requiresKeyOrAccessCode: boolean;
             durationAdjustment?: number | null;
@@ -4981,6 +6733,14 @@ export interface components {
             scheduledTime: string;
             occupantPresent?: boolean | null;
             accessInstructions?: string | null;
+        };
+        /** DirectAdminWhatsAppCustomer */
+        DirectAdminWhatsAppCustomer: {
+            created: boolean;
+            name: string;
+            phoneE164: string;
+            /** Format: uuid */
+            userId: string;
         };
         /** MobileValidateTimeslotResponse */
         MobileValidateTimeslotResponse: {
@@ -5018,6 +6778,12 @@ export interface components {
         DirectAdminPayoutsListResponse: {
             payouts: components["schemas"]["DirectAdminPayout"][];
             summary: components["schemas"]["DirectAdminPayoutsSummary"];
+        };
+        /** DirectAdminContractWorkerRatingResult */
+        DirectAdminContractWorkerRatingResult: {
+            ok: boolean;
+            phone: string;
+            sent: boolean;
         };
         /** DirectAdminCandidatesResponse */
         DirectAdminCandidatesResponse: {
@@ -5130,6 +6896,8 @@ export interface components {
             /** @description Balance in pesewas */
             balance: number;
             currency: string;
+            /** @description Smallest withdrawal this wallet can start, in pesewas */
+            minimum_subunit?: number;
         };
         /** DirectAdminContractClient */
         DirectAdminContractClient: {
@@ -5149,6 +6917,13 @@ export interface components {
             scheduledTime: string;
             /** @default Africa/Accra */
             timezone: string;
+        };
+        /** DirectAdminBillingInvoiceMessageRequest */
+        DirectAdminBillingInvoiceMessageRequest: {
+            /** @enum {string} */
+            channel: "whatsapp" | "sms" | "email";
+            /** @enum {string} */
+            purpose: "invoice" | "approval" | "location" | "team";
         };
         /** DirectAdminJobInvoiceSendResponse */
         DirectAdminJobInvoiceSendResponse: {
@@ -5244,6 +7019,16 @@ export interface components {
             status: string;
             timezoneName: string;
         };
+        /** DirectAdminContractWorkerRatingRequest */
+        DirectAdminContractWorkerRatingRequest: {
+            /** @description Ghana number for this message. Blank uses the number saved on the contract. */
+            phone?: string | null;
+        };
+        /** DirectAdminBillingInvoiceBalanceRequest */
+        DirectAdminBillingInvoiceBalanceRequest: {
+            /** Format: uuid */
+            idempotencyKey?: string | null;
+        };
         /** MobileTimezoneResponse */
         MobileTimezoneResponse: {
             data: components["schemas"]["MobileTimezoneResult"];
@@ -5282,6 +7067,11 @@ export interface components {
         DirectAdminCleanerHealthActionRequest: {
             /** @enum {string} */
             actionType: "monitor" | "coaching" | "training" | "warning" | "investigation" | "resolved" | "dismissed";
+            /**
+             * @description Catalog course assigned when actionType is training. Instaclean Pro lists it for the worker.
+             * @enum {string|null}
+             */
+            courseKey?: "job-quality" | "punctuality" | "customer-care" | "safety" | null;
             notes?: string | null;
         };
         /** DirectAdminCleanerRosterItem */
@@ -5380,6 +7170,34 @@ export interface operations {
             };
         };
     };
+    "direct.requestAdminBillingInvoiceBalance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Balance request */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminBillingInvoiceBalanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Invoice and payment request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBillingInvoiceBalanceResponse"];
+                };
+            };
+        };
+    };
     "direct.getPaymentDiagnostics": {
         parameters: {
             query?: never;
@@ -5399,6 +7217,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectPaymentDiagnosticsResponse"];
+                };
+            };
+        };
+    };
+    "direct.showPublicBillingInvoice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Public invoice token */
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Public invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectPublicBillingInvoice"];
                 };
             };
         };
@@ -5544,6 +7385,29 @@ export interface operations {
             };
         };
     };
+    "direct.removeAdminContractInvoice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                invoice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminContractIdResult"];
+                };
+            };
+        };
+    };
     "mobile.query": {
         parameters: {
             query?: never;
@@ -5616,6 +7480,26 @@ export interface operations {
             };
         };
     };
+    "direct.listAdminWhatsAppLines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Lines */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppLineListResponse"];
+                };
+            };
+        };
+    };
     "direct.recordAdminCustomerTrustAction": {
         parameters: {
             query?: never;
@@ -5665,6 +7549,62 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminCleanerListResponse"];
+                };
+            };
+        };
+    };
+    "direct.saveAdminBillingInvoiceVisit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Visit details */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminBillingInvoiceVisitRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBillingInvoice"];
+                };
+            };
+        };
+    };
+    "direct.applyAdminBookingPromotion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Booking ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Promotion */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminApplyBookingPromotionRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated booking */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBooking"];
                 };
             };
         };
@@ -5886,6 +7826,77 @@ export interface operations {
             };
         };
     };
+    "direct.listAdminExtraTasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Extra tasks */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminExtraTaskList"];
+                };
+            };
+        };
+    };
+    "direct.updateAdminPaymentRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Payment request id */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Payment request */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminPaymentRequestUpdate"];
+            };
+        };
+        responses: {
+            /** @description Payment request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPaymentRequest"];
+                };
+            };
+        };
+    };
+    "direct.deleteAdminPaymentRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Payment request id */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payment request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPaymentRequest"];
+                };
+            };
+        };
+    };
     "direct.listAdminAppUpdatePolicies": {
         parameters: {
             query?: never;
@@ -5933,7 +7944,10 @@ export interface operations {
     };
     "direct.listAdminWhatsAppThreads": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Limit threads to this WhatsApp sender number in E.164 */
+                business?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6004,6 +8018,53 @@ export interface operations {
             };
         };
     };
+    "direct.getAdminWhatsAppBookingOffer": {
+        parameters: {
+            query: {
+                phone: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Offer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppBookingOffer"];
+                };
+            };
+        };
+    };
+    "direct.startAdminWhatsAppBookingOffer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Booking offer */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminWhatsAppBookingOfferRequest"];
+            };
+        };
+        responses: {
+            /** @description Offer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppBookingOffer"];
+                };
+            };
+        };
+    };
     "direct.listAdminTeam": {
         parameters: {
             query?: never;
@@ -6052,6 +8113,77 @@ export interface operations {
             };
         };
     };
+    "direct.showContractWorkerRating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Rating */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectContractWorkerRating"];
+                };
+            };
+        };
+    };
+    "direct.submitContractWorkerRating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Ratings */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectContractWorkerRatingSubmitRequest"];
+            };
+        };
+        responses: {
+            /** @description Rating */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectContractWorkerRating"];
+                };
+            };
+        };
+    };
+    "direct.getAdminWhatsAppMedia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Media */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
     "direct.listAdminServiceAreas": {
         parameters: {
             query?: never;
@@ -6068,6 +8200,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminServiceAreaListResponse"];
+                };
+            };
+        };
+    };
+    "direct.listAdminTwilioMessages": {
+        parameters: {
+            query?: {
+                to?: string;
+                from?: string;
+                pageSize?: number;
+                pageToken?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Twilio messages */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminTwilioMessageLogResponse"];
+                };
+            };
+        };
+    };
+    "direct.acceptAdminWhatsAppBookingOffer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Offer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppBookingOffer"];
                 };
             };
         };
@@ -6090,6 +8269,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectContractLetter"];
+                };
+            };
+        };
+    };
+    "direct.listAdminPayoutNameReviews": {
+        parameters: {
+            query?: {
+                /** @description Filter by status. Defaults to pending. */
+                status?: "pending" | "approved" | "rejected" | "all";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payout name reviews */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPayoutNameReviewList"];
                 };
             };
         };
@@ -6446,6 +8648,12 @@ export interface operations {
                 status?: string;
                 /** @description Payment status filter */
                 paymentStatus?: string;
+                /** @description When true, only bookings that still need a worker assignment */
+                needsWorker?: boolean;
+                /** @description Page size (default 25) */
+                limit?: number;
+                /** @description Number of rows to skip */
+                offset?: number;
             };
             header?: never;
             path?: never;
@@ -6507,6 +8715,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminReviewsListResponse"];
+                };
+            };
+        };
+    };
+    "direct.showAdminPayoutNameReview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payout name review */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPayoutNameReview"];
+                };
+            };
+        };
+    };
+    "direct.sendAdminBillingInvoiceMessage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Invoice message */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminBillingInvoiceMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Message sent */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBillingInvoiceMessageResponse"];
                 };
             };
         };
@@ -6584,6 +8842,26 @@ export interface operations {
             };
         };
     };
+    "mobile.lookupSignInAccount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Lookup result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
     "direct.showAdminCleanerApplicationDraft": {
         parameters: {
             query?: never;
@@ -6654,6 +8932,33 @@ export interface operations {
             };
         };
     };
+    "direct.signWorkerContractLetter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Signature */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectContractLetterSignRequest"];
+            };
+        };
+        responses: {
+            /** @description Letter */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectContractLetter"];
+                };
+            };
+        };
+    };
     "mobile.getAppUpdatePolicy": {
         parameters: {
             query: {
@@ -6677,11 +8982,33 @@ export interface operations {
             };
         };
     };
+    "mobile.workerIdPass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Call result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileWorkerIdPassResponse"];
+                };
+            };
+        };
+    };
     "direct.listAdminWhatsAppMessages": {
         parameters: {
             query: {
                 /** @description Customer phone in E.164 */
                 phone: string;
+                /** @description Limit messages to this WhatsApp sender number in E.164 */
+                business?: string;
             };
             header?: never;
             path?: never;
@@ -6716,6 +9043,79 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MobileVerificationServiceCatalogResponse"];
+                };
+            };
+        };
+    };
+    "direct.sendAdminBookingGoogleReview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Booking ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Review request */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminGoogleReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Review request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminGoogleReviewResult"];
+                };
+            };
+        };
+    };
+    "direct.showAdminLetterhead": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Letterhead */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminLetterhead"];
+                };
+            };
+        };
+    };
+    "direct.saveAdminLetterhead": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Letterhead */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminLetterhead"];
+            };
+        };
+        responses: {
+            /** @description Letterhead */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminLetterhead"];
                 };
             };
         };
@@ -6850,6 +9250,86 @@ export interface operations {
             };
         };
     };
+    "direct.signContractLetter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Signature */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectContractLetterSignRequest"];
+            };
+        };
+        responses: {
+            /** @description Letter */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectContractLetter"];
+                };
+            };
+        };
+    };
+    "direct.editAdminBooking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Booking ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Booking edits */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminEditBookingRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated booking */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBooking"];
+                };
+            };
+        };
+    };
+    "mobile.completeMyTraining": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Arguments */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MobileCompleteTrainingRequest"];
+            };
+        };
+        responses: {
+            /** @description Call result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileTrainingAssignmentResponse"];
+                };
+            };
+        };
+    };
     "direct.listBookingServices": {
         parameters: {
             query?: never;
@@ -6967,6 +9447,33 @@ export interface operations {
             };
         };
     };
+    "direct.signAdminContractLetter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Signature */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectContractLetterSignRequest"];
+            };
+        };
+        responses: {
+            /** @description Signed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminContractIdResult"];
+                };
+            };
+        };
+    };
     "direct.payAdminContractAdvancesDue": {
         parameters: {
             query?: never;
@@ -6992,6 +9499,77 @@ export interface operations {
             };
         };
     };
+    "mobile.armBookingVoiceCall": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Booking to call */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoiceBookingCallRequest"];
+            };
+        };
+        responses: {
+            /** @description Twilio number to dial */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceBookingCallResponse"];
+                };
+            };
+            /** @description Sign in required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceBookingCallError"];
+                };
+            };
+            /** @description Call cannot be armed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceBookingCallError"];
+                };
+            };
+        };
+    };
+    "direct.sendAdminBillingInvoiceGoogleReview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Review request */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminGoogleReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Review request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminGoogleReviewResult"];
+                };
+            };
+        };
+    };
     "direct.showAdminWorkerLoanRequest": {
         parameters: {
             query?: never;
@@ -7010,6 +9588,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectWorkerLoanRequest"];
+                };
+            };
+        };
+    };
+    "direct.saveAdminContractLetter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminContractLetterResult"];
+                };
+            };
+        };
+    };
+    "direct.decidePublicBillingInvoice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Public invoice token */
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Invoice decision */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectPublicBillingInvoiceDecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectPublicBillingInvoice"];
                 };
             };
         };
@@ -7196,6 +9824,26 @@ export interface operations {
             };
         };
     };
+    "direct.sendAccountCompletionOffers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Account completion offers */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAccountCompletionOfferResponse"];
+                };
+            };
+        };
+    };
     "direct.showWorkerLoanSummary": {
         parameters: {
             query?: never;
@@ -7265,6 +9913,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectPaymentVerifyResponse"];
+                };
+            };
+        };
+    };
+    "direct.reviewAdminPayoutName": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Decision */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminPayoutNameReviewDecision"];
+            };
+        };
+        responses: {
+            /** @description Review outcome */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPayoutNameReviewDecisionResponse"];
                 };
             };
         };
@@ -7528,6 +10203,26 @@ export interface operations {
             };
         };
     };
+    "direct.syncAdminWhatsAppCoexistence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sync started */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppMutationResponse"];
+                };
+            };
+        };
+    };
     "direct.showPublicJobInvoice": {
         parameters: {
             query?: never;
@@ -7598,6 +10293,82 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminOpsMutationResponse"];
+                };
+            };
+        };
+    };
+    "direct.listAdminPromotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Active promotions */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPromotionList"];
+                };
+            };
+        };
+    };
+    "direct.checkoutPublicPaymentRequestStripe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Public payment token */
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Stripe checkout */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectPublicPaymentStripeCheckoutRequest"];
+            };
+        };
+        responses: {
+            /** @description Stripe checkout */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectPublicPaymentStripeCheckout"];
+                };
+            };
+        };
+    };
+    "direct.recordAdminBillingInvoiceCash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Cash received */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminBillingInvoiceCashRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBillingInvoice"];
                 };
             };
         };
@@ -7928,6 +10699,29 @@ export interface operations {
             };
         };
     };
+    "direct.removeAdminContractAssignment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                assignment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminContractIdResult"];
+                };
+            };
+        };
+    };
     "mobile.getLocationTimeGuest": {
         parameters: {
             query?: never;
@@ -7949,6 +10743,58 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MobileLocationTimeResponse"];
+                };
+            };
+        };
+    };
+    "direct.scheduleAdminWhatsAppBookingOffer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Schedule */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminWhatsAppBookingOfferScheduleRequest"];
+            };
+        };
+        responses: {
+            /** @description Offer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppBookingOffer"];
+                };
+            };
+        };
+    };
+    "direct.createAdminWhatsAppCustomer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Customer */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminWhatsAppCustomerRequest"];
+            };
+        };
+        responses: {
+            /** @description Customer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminWhatsAppCustomer"];
                 };
             };
         };
@@ -8019,6 +10865,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminWhatsAppMutationResponse"];
+                };
+            };
+        };
+    };
+    "direct.adminVisitHours": {
+        parameters: {
+            query: {
+                bedrooms: number;
+                bathrooms: number;
+                /** @description Service whose minimum, maximum, and step replace the defaults */
+                serviceId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Visit hours */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminVisitHours"];
                 };
             };
         };
@@ -8259,7 +11130,16 @@ export interface operations {
     };
     "direct.listAdminCleanerApplications": {
         parameters: {
-            query?: never;
+            query?: {
+                page?: number;
+                /** @description Name, email, phone, or skill */
+                q?: string;
+                status?: "pending" | "requested_info" | "approved" | "rejected";
+                startedFrom?: string;
+                startedTo?: string;
+                sort?: string;
+                direction?: "asc" | "desc";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -8321,6 +11201,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminChefIntakesResponse"];
+                };
+            };
+        };
+    };
+    "direct.rejectCleanerApplication": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Cleaner application ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Decline note */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminCleanerApplicationFeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Application decision */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminCleanerApplicationDecisionResponse"];
                 };
             };
         };
@@ -8395,6 +11303,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectHouseholdWorkerResponse"];
+                };
+            };
+        };
+    };
+    "direct.recordAdminPaymentRequestCash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Payment request id */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Cash received */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminPaymentRequestCash"];
+            };
+        };
+        responses: {
+            /** @description Payment request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminPaymentRequest"];
                 };
             };
         };
@@ -8505,6 +11441,34 @@ export interface operations {
             };
         };
     };
+    "direct.sharePublicBillingInvoiceLocation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Public invoice token */
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Service address */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectPublicBillingInvoiceLocationRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectPublicBillingInvoice"];
+                };
+            };
+        };
+    };
     "direct.retryAdminPaymentRequestMessage": {
         parameters: {
             query?: never;
@@ -8556,6 +11520,34 @@ export interface operations {
             };
         };
     };
+    "direct.requestCleanerApplicationInfo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Cleaner application ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Information request */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminCleanerApplicationFeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Application decision */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminCleanerApplicationDecisionResponse"];
+                };
+            };
+        };
+    };
     "mobile.getActivePricingRuleGuest": {
         parameters: {
             query?: never;
@@ -8600,6 +11592,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminBooking"];
+                };
+            };
+        };
+    };
+    "mobile.listMyTraining": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Call result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileTrainingListResponse"];
                 };
             };
         };
@@ -8654,7 +11666,18 @@ export interface operations {
     };
     "direct.listAdminCleanerApplicationDrafts": {
         parameters: {
-            query?: never;
+            query?: {
+                page?: number;
+                /** @description Name, email, phone, or skill */
+                q?: string;
+                status?: "pending" | "requested_info" | "approved" | "rejected";
+                startedFrom?: string;
+                startedTo?: string;
+                sort?: string;
+                direction?: "asc" | "desc";
+                /** @description Draft step */
+                step?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -8745,6 +11768,62 @@ export interface operations {
             };
         };
     };
+    "direct.setAdminBillingInvoiceTeam": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Proposed team */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminBillingInvoiceTeamRequest"];
+            };
+        };
+        responses: {
+            /** @description Saved invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBillingInvoice"];
+                };
+            };
+        };
+    };
+    "direct.confirmPublicPaymentRequestStripe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Public payment token */
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Stripe confirmation */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectPublicPaymentStripeConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Payment request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectPublicPaymentRequest"];
+                };
+            };
+        };
+    };
     "direct.sendAdminWhatsAppMessage": {
         parameters: {
             query?: never;
@@ -8766,6 +11845,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminWhatsAppMutationResponse"];
+                };
+            };
+        };
+    };
+    "mobile.recommendWorkerTraining": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Arguments */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MobileRecommendTrainingRequest"];
+            };
+        };
+        responses: {
+            /** @description Call result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileTrainingAssignmentResponse"];
+                };
+            };
+        };
+    };
+    "direct.updateAdminOfficeLetter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Letter */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminLetterhead"];
+            };
+        };
+        responses: {
+            /** @description Letter */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminOfficeLetter"];
+                };
+            };
+        };
+    };
+    "mobile.myWorkerId": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Call result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MobileWorkerIdCardResponse"];
                 };
             };
         };
@@ -8816,6 +11967,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectAdminServiceRequestMutationResponse"];
+                };
+            };
+        };
+    };
+    "direct.listAdminOfficeLetters": {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Letters */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminOfficeLetterList"];
+                };
+            };
+        };
+    };
+    "direct.createAdminOfficeLetter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Letter */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminLetterhead"];
+            };
+        };
+        responses: {
+            /** @description Letter */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminOfficeLetter"];
+                };
+            };
+        };
+    };
+    "direct.createAdminBillingInvoiceBooking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invoice ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved invoice */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminBillingInvoice"];
+                };
+            };
+        };
+    };
+    "direct.sendAdminContractGoogleReview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Review request */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminGoogleReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Review request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminGoogleReviewResult"];
                 };
             };
         };
@@ -8895,6 +12144,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DirectBookingDetailResponse"];
+                };
+            };
+        };
+    };
+    "direct.sendAdminContractWorkerRating": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** @description Rating request */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DirectAdminContractWorkerRatingRequest"];
+            };
+        };
+        responses: {
+            /** @description Rating request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectAdminContractWorkerRatingResult"];
                 };
             };
         };

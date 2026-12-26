@@ -1,29 +1,26 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet } from 'react-native';
+import { AppIcon } from '@/components/ui/AppIcon';
+import type { AppIconName } from '@/constants/appIcons';
 import { theme } from '@/constants/theme';
 
 type IconButtonProps = {
-  name: keyof typeof Ionicons.glyphMap;
+  name: AppIconName;
   onPress?: () => void;
 };
 
 export function IconButton({ name, onPress }: IconButtonProps) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.btn, pressed && { opacity: 0.8 }]}>
-      <Ionicons name={name} size={22} color={theme.colors.primary} />
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.btn, pressed && { opacity: 0.65 }]}>
+      <AppIcon name={name} size={22} color={theme.colors.textMuted} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   btn: {
-    width: 44,
-    height: 44,
-    borderRadius: theme.radius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.card,
   },
 });
