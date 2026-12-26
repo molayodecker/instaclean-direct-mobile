@@ -3,7 +3,7 @@ import { AuthProviderMark, type AuthProviderId } from '@/components/AuthProvider
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Facebook from 'expo-auth-session/providers/facebook';
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { theme } from '@/constants/theme';
 import {
@@ -141,8 +141,12 @@ function FacebookSignInButton({
     clientId,
   });
 
+  const consumedResponse = useRef<typeof facebookResponse>(null);
+
   useEffect(() => {
-    if (facebookResponse?.type !== 'success') return;
+    if (facebookResponse?.type !== 'success' || consumedResponse.current === facebookResponse) return;
+    // Loading and error updates can change the callbacks during the exchange.
+    consumedResponse.current = facebookResponse;
     const accessToken = facebookResponse.authentication?.accessToken;
     if (accessToken) {
       onFacebook(accessToken);

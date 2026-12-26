@@ -66,11 +66,15 @@ export default function BookingsScreen() {
     [pages],
   );
 
+  const refresh = () => {
+    void Promise.all([refetch(), allHead.refetch(), unassignedHead.refetch()]);
+  };
+
   const remaining = Math.max(0, listTotal - bookings.length);
 
   return (
     <Screen>
-      <ScreenHeader title="Bookings" right={<ScreenHeaderActions icon="refresh" onPress={() => refetch()} />} />
+      <ScreenHeader title="Bookings" right={<ScreenHeaderActions icon="refresh" onPress={refresh} />} />
       <View style={styles.chips}>
         <Chip
           label={`All ${allTotal}`}
