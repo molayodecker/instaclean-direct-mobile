@@ -1,4 +1,5 @@
 import { AppIcon } from '@/components/ui/AppIcon';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '@/components/ui/Screen';
@@ -66,17 +67,20 @@ function MoreMenuTile({
   isTablet: boolean;
   onPress: () => void;
 }) {
+  const [hovered, setHovered] = useState(false);
   const accent = moreMenuIconAccents[item.icon];
 
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed, hovered }) => [
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      style={({ pressed }) => [
         styles.tile,
         { width, minHeight: isTablet ? 96 : undefined },
         (pressed || hovered) && styles.tileActive,
       ]}>
-      {({ pressed, hovered }) => {
+      {({ pressed }) => {
         const active = pressed || hovered;
         return (
           <>
