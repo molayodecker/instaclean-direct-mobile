@@ -1,59 +1,86 @@
-import { Ionicons } from '@expo/vector-icons';
+import { AppIcon } from '@/components/ui/AppIcon';
 import { Tabs } from 'expo-router';
+import { Platform, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { theme } from '@/constants/theme';
 
+const ANDROID_TAB_BOTTOM_PADDING = 14;
+
 export default function TabLayout() {
   const { isTablet } = useResponsiveLayout();
+  const insets = useSafeAreaInsets();
+  const bottomPadding =
+    Platform.OS === 'android'
+      ? Math.max(insets.bottom, ANDROID_TAB_BOTTOM_PADDING)
+      : insets.bottom;
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: theme.colors.backgroundElevated,
+          backgroundColor: theme.colors.tabBar,
           borderTopColor: theme.colors.borderMuted,
-          paddingTop: 6,
-          height: isTablet ? 72 : 64,
-          paddingHorizontal: isTablet ? 24 : 0,
+          borderTopWidth: Platform.OS === 'ios' ? StyleSheet.hairlineWidth : 1,
+          paddingTop: Platform.OS === 'android' ? 10 : 8,
+          paddingBottom: bottomPadding,
+          paddingHorizontal: isTablet ? 12 : 0,
         },
-        tabBarActiveTintColor: theme.colors.accent,
-        tabBarInactiveTintColor: theme.colors.textDim,
-        tabBarLabelStyle: { fontSize: isTablet ? 12 : 11, fontWeight: '600' },
+        tabBarItemStyle: {
+          paddingVertical: Platform.OS === 'android' ? 2 : 0,
+        },
+        tabBarActiveTintColor: theme.colors.tabActive,
+        tabBarInactiveTintColor: theme.colors.tabInactive,
+        tabBarLabelStyle: {
+          fontSize: isTablet ? 10 : 9,
+          fontWeight: '500',
+          marginTop: Platform.OS === 'android' ? 2 : 0,
+          marginBottom: Platform.OS === 'android' ? 2 : 0,
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => (
+            <AppIcon name="home" size={size ?? 24} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="bookings"
         options={{
-          title: 'Bookings',
-          tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} />,
+          title: 'Booking',
+          tabBarIcon: ({ color, size }) => <AppIcon name="calendar" size={size ?? 24} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="live"
+        name="billing"
         options={{
-          title: 'Live',
-          tabBarIcon: ({ color, size }) => <Ionicons name="radio-outline" size={size} color={color} />,
+          title: 'Billing',
+          tabBarIcon: ({ color, size }) => <AppIcon name="dollar" size={size ?? 24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="contracts"
+        options={{
+          title: 'Contract',
+          tabBarIcon: ({ color, size }) => <AppIcon name="suitcase" size={size ?? 24} color={color} />,
         }}
       />
       <Tabs.Screen
         name="inbox"
         options={{
           title: 'Inbox',
-          tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <AppIcon name="chat" size={size ?? 24} color={color} />,
         }}
       />
       <Tabs.Screen
         name="more"
         options={{
           title: 'More',
-          tabBarIcon: ({ color, size }) => <Ionicons name="grid-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <AppIcon name="grid" size={size ?? 24} color={color} />,
         }}
       />
     </Tabs>

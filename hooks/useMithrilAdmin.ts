@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/context/AuthContext';
 import {
   getAdminDispatchMap,
@@ -30,11 +30,13 @@ import {
   getAdminWorkerWallet,
   listAdminContracts,
   getAdminContract,
+  sendAdminContractWorkerRating,
   listAdminWorkerApplicationDrafts,
   getAdminWorkerApplicationDraft,
   saveAdminAppUpdatePolicy,
   updateAdminService,
   type AdminAppUpdatePolicySaveRequest,
+  type AdminContractWorkerRatingRequest,
   type AdminBookingsQuery,
   type AdminReportsDays,
   type AdminReviewFilter,
@@ -46,12 +48,39 @@ function useAccessToken() {
   return { accessToken, enabled: isSignedIn && Boolean(accessToken) };
 }
 
-export function useAdminBookings(filters?: Pick<AdminBookingsQuery, 'status' | 'q'>) {
+export const ADMIN_BOOKINGS_PAGE_SIZE = 25;
+
+export type AdminBookingsListFilters = Pick<
+  AdminBookingsQuery,
+  'status' | 'q' | 'paymentStatus' | 'needsWorker'
+>;
+
+export function useAdminBookings(filters?: AdminBookingsQuery) {
   const { accessToken, enabled } = useAccessToken();
   return useQuery({
-    queryKey: ['admin-bookings', filters?.status ?? 'all', filters?.q ?? ''],
+    queryKey: ['admin-bookings', filters ?? {}],
     enabled,
     queryFn: () => listAdminBookings(accessToken!, filters),
+  });
+}
+
+export function useAdminBookingsInfinite(filters?: AdminBookingsListFilters) {
+  const { accessToken, enabled } = useAccessToken();
+  const limit = ADMIN_BOOKINGS_PAGE_SIZE;
+  return useInfiniteQuery({
+    queryKey: ['admin-bookings', 'infinite', filters ?? {}],
+    enabled,
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      listAdminBookings(accessToken!, {
+        ...filters,
+        limit,
+        offset: pageParam,
+      }),
+    getNextPageParam: (lastPage) => {
+      const nextOffset = lastPage.offset + lastPage.bookings.length;
+      return nextOffset < lastPage.total ? nextOffset : undefined;
+    },
   });
 }
 
@@ -336,6 +365,14 @@ export function useAdminContract(contractId: string, month?: string) {
     queryKey: ['admin-contract', contractId, month ?? 'current'],
     enabled: enabled && Boolean(contractId),
     queryFn: () => getAdminContract(accessToken!, contractId, month),
+  });
+}
+
+export function useSendAdminContractWorkerRating(contractId: string) {
+  const { accessToken } = useAccessToken();
+  return useMutation({
+    mutationFn: (body: AdminContractWorkerRatingRequest) =>
+      sendAdminContractWorkerRating(accessToken!, contractId, body),
   });
 }
 

@@ -1,0 +1,9 @@
+appId: ${MAESTRO_APP_ID}
+platform:
+  ios:
+    snapshotKeyHonorModalViews: true
+env:
+  MAESTRO_APP_ID: com.mdecker84.instaclean-direct-mobile
+  MAESTRO_DEV_CLIENT_URL: instacleandirectmobile://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8082
+
+---

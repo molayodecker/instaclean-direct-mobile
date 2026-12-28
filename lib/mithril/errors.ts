@@ -34,6 +34,14 @@ export function authErrorMessage(code: string): string {
       return 'That code expired. Request a new one.';
     case 'database_unavailable':
       return 'Instaclean is temporarily unavailable. Try again.';
+    case 'oauth_not_configured':
+      return 'That sign-in method is not set up yet.';
+    case 'invalid_oauth_token':
+      return 'Social sign-in did not verify. Try again.';
+    case 'oauth_identity_conflict':
+      return 'That account is linked to another user.';
+    case 'invalid_provider':
+      return 'That sign-in method is not supported yet.';
     default:
       return 'Could not sign in. Please try again.';
   }

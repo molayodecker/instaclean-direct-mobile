@@ -1,0 +1,16 @@
+appId: com.mdecker84.instaclean-direct-mobile
+---
+- openLink: instacleandirectmobile://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8082
+- runFlow:
+    file: dismiss-open-in-app-dialog.yaml
+- runFlow:
+    when:
+      visible: "Reload"
+    commands:
+      - tapOn: "Reload"
+      - waitForAnimationToEnd:
+          timeout: 120000
+- extendedWaitUntil:
+    notVisible:
+      text: "runtime not ready"
+    timeout: 180000

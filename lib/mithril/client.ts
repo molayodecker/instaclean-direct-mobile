@@ -51,6 +51,20 @@ export async function verifyPhoneOtp(phone: string, code: string) {
   });
 }
 
+export type OAuthProvider = 'google' | 'facebook' | 'apple';
+
+export async function loginWithOAuth(provider: OAuthProvider, token: string) {
+  const body =
+    provider === 'facebook'
+      ? { access_token: token }
+      : { id_token: token };
+
+  return mithrilFetch<MithrilSession>(`/auth/oauth/${provider}`, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
 export async function refreshSession(refreshToken: string) {
   return mithrilFetch<MithrilSession>('/auth/refresh', {
     method: 'POST',

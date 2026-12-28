@@ -1,0 +1,213 @@
+diff --git a/node_modules/react-native/Libraries/BatchedBridge/NativeModules.js b/node_modules/react-native/Libraries/BatchedBridge/NativeModules.js
+index c38eab1..a31daeb 100644
+--- a/node_modules/react-native/Libraries/BatchedBridge/NativeModules.js
++++ b/node_modules/react-native/Libraries/BatchedBridge/NativeModules.js
+@@ -12,9 +12,23 @@
+ 
+ import type {ExtendedError} from '../Core/ExtendedError';
+ 
+-const BatchedBridge = require('./BatchedBridge').default;
+ const invariant = require('invariant');
+ 
++function getBatchedBridge() {
++  return require('./BatchedBridge').default;
++}
++
++const BatchedBridge = new Proxy(
++  {},
++  {
++    get(_target, prop) {
++      const bridge = getBatchedBridge();
++      const value = bridge[prop];
++      return typeof value === 'function' ? value.bind(bridge) : value;
++    },
++  },
++);
++
+ export type ModuleConfig = [
+   string /* name */,
+   ?{...} /* constants */,
+@@ -76,7 +90,7 @@ function genModule(
+     );
+   }
+ 
+-  if (__DEV__) {
++  if (__DEV__ && global.__fbBatchedBridge != null) {
+     BatchedBridge.createDebugLookup(moduleID, moduleName, methods);
+   }
+ 
+diff --git a/node_modules/react-native/Libraries/Core/registerCallableModule.js b/node_modules/react-native/Libraries/Core/registerCallableModule.js
+index 0a0951c..441460a 100644
+--- a/node_modules/react-native/Libraries/Core/registerCallableModule.js
++++ b/node_modules/react-native/Libraries/Core/registerCallableModule.js
+@@ -28,14 +28,21 @@ const registerCallableModule: RegisterCallableModule = (function () {
+     };
+   }
+ 
+-  const BatchedBridge = require('../BatchedBridge/BatchedBridge').default;
++  let BatchedBridge;
++  const getBatchedBridge = () => {
++    if (!BatchedBridge) {
++      BatchedBridge = require('../BatchedBridge/BatchedBridge').default;
++    }
++    return BatchedBridge;
++  };
+   return (name, moduleOrFactory) => {
++    const bridge = getBatchedBridge();
+     if (typeof moduleOrFactory === 'function') {
+-      BatchedBridge.registerLazyCallableModule(name, moduleOrFactory);
++      bridge.registerLazyCallableModule(name, moduleOrFactory);
+       return;
+     }
+ 
+-    BatchedBridge.registerCallableModule(name, moduleOrFactory);
++    bridge.registerCallableModule(name, moduleOrFactory);
+   };
+ })();
+ 
+diff --git a/node_modules/react-native/Libraries/Core/setUpPerformance.js b/node_modules/react-native/Libraries/Core/setUpPerformance.js
+index 3f91689..553a8eb 100644
+--- a/node_modules/react-native/Libraries/Core/setUpPerformance.js
++++ b/node_modules/react-native/Libraries/Core/setUpPerformance.js
+@@ -8,25 +8,26 @@
+  * @format
+  */
+ 
+-import setUpPerformanceModern from '../../src/private/setup/setUpPerformanceModern';
+-import NativePerformance from '../../src/private/webapis/performance/specs/NativePerformance';
++'use strict';
+ 
+-// In case if the native implementation of the Performance API is available, use it,
+-// otherwise fall back to the legacy/default one, which only defines 'Performance.now()'
+-if (NativePerformance) {
+-  setUpPerformanceModern();
+-} else {
+-  if (!global.performance) {
+-    // $FlowExpectedError[cannot-write]
+-    global.performance = {
+-      mark: () => {},
+-      clearMarks: () => {},
+-      measure: () => {},
+-      clearMeasures: () => {},
+-      now: () => {
+-        const performanceNow = global.nativePerformanceNow || Date.now;
+-        return performanceNow();
+-      },
+-    };
++// Avoid eager NativePerformance/TurboModuleRegistry during dev init (bridgeless + Hermes).
++// See: expo/expo#46162 — setUpPerformance → NativePerformance → … → MessageQueue.
++if (!__DEV__) {
++  const NativePerformance =
++    require('../../src/private/webapis/performance/specs/NativePerformance').default;
++  if (NativePerformance) {
++    require('../../src/private/setup/setUpPerformanceModern').default();
+   }
++} else if (!global.performance) {
++  // $FlowExpectedError[cannot-write]
++  global.performance = {
++    mark: () => {},
++    clearMarks: () => {},
++    measure: () => {},
++    clearMeasures: () => {},
++    now: () => {
++      const performanceNow = global.nativePerformanceNow || Date.now;
++      return performanceNow();
++    },
++  };
+ }
+\ No newline at end of file
+diff --git a/node_modules/react-native/Libraries/TurboModule/TurboModuleRegistry.js b/node_modules/react-native/Libraries/TurboModule/TurboModuleRegistry.js
+index 21fbee1..8ac4571 100644
+--- a/node_modules/react-native/Libraries/TurboModule/TurboModuleRegistry.js
++++ b/node_modules/react-native/Libraries/TurboModule/TurboModuleRegistry.js
+@@ -12,7 +12,9 @@ import type {TurboModule} from './RCTExport';
+ 
+ import invariant from 'invariant';
+ 
+-const NativeModules = require('../BatchedBridge/NativeModules').default;
++function getNativeModules() {
++  return require('../BatchedBridge/NativeModules').default;
++}
+ 
+ const turboModuleProxy = global.__turboModuleProxy;
+ 
+@@ -24,7 +26,7 @@ function requireModule<T extends TurboModule>(name: string): ?T {
+     }
+   }
+ 
+-  const legacyModule: ?T = NativeModules[name];
++  const legacyModule: ?T = getNativeModules()[name];
+   if (legacyModule != null) {
+     return legacyModule;
+   }
+diff --git a/node_modules/react-native/src/private/setup/setUpDefaultReactNativeEnvironment.js b/node_modules/react-native/src/private/setup/setUpDefaultReactNativeEnvironment.js
+index eb61a66..00d24fa 100644
+--- a/node_modules/react-native/src/private/setup/setUpDefaultReactNativeEnvironment.js
++++ b/node_modules/react-native/src/private/setup/setUpDefaultReactNativeEnvironment.js
+@@ -17,14 +17,44 @@ export default function setUpDefaltReactNativeEnvironment(
+     return;
+   }
+ 
+-  initialized = true;
+-
+   require('../../../Libraries/Core/setUpGlobals');
++
++  if (__DEV__) {
++    require('../../../Libraries/BatchedBridge/BatchedBridge');
++    require('../../../Libraries/Core/setUpBatchedBridge');
++    if (!global.performance) {
++      // $FlowExpectedError[cannot-write]
++      global.performance = {
++        mark: () => {},
++        clearMarks: () => {},
++        measure: () => {},
++        clearMeasures: () => {},
++        now: () => {
++          const performanceNow = global.nativePerformanceNow || Date.now;
++          return performanceNow();
++        },
++      };
++    }
++    require('../../../Libraries/Core/polyfillPromise');
++    require('../../../Libraries/Core/setUpTimers');
++    require('../../../Libraries/Core/setUpErrorHandling');
++    require('../../../Libraries/Core/setUpRegeneratorRuntime');
++    require('../../../Libraries/Core/setUpXHR');
++    require('../../../Libraries/Core/setUpAlert');
++    require('../../../Libraries/Core/setUpNavigator');
++    require('../../../Libraries/Core/setUpSegmentFetcher');
++    require('../../../Libraries/ReactNative/AppRegistry');
++    initialized = true;
++    return;
++  }
++
+   require('./setUpDOM').default();
++  require('../../../Libraries/BatchedBridge/BatchedBridge');
++  require('../../../Libraries/Core/setUpBatchedBridge');
+   require('../../../Libraries/Core/setUpPerformance');
+   require('../../../Libraries/Core/polyfillPromise');
+   require('../../../Libraries/Core/setUpTimers');
+-  if (__DEV__ && enableDeveloperTools) {
++  if (enableDeveloperTools) {
+     require('../../../Libraries/Core/setUpReactDevTools');
+   }
+   require('../../../Libraries/Core/setUpErrorHandling');
+@@ -32,9 +62,8 @@ export default function setUpDefaltReactNativeEnvironment(
+   require('../../../Libraries/Core/setUpXHR');
+   require('../../../Libraries/Core/setUpAlert');
+   require('../../../Libraries/Core/setUpNavigator');
+-  require('../../../Libraries/Core/setUpBatchedBridge');
+   require('../../../Libraries/Core/setUpSegmentFetcher');
+-  if (__DEV__ && enableDeveloperTools) {
++  if (enableDeveloperTools) {
+     require('../../../Libraries/Core/checkNativeVersion');
+     require('../../../Libraries/Core/setUpDeveloperTools');
+     require('../../../Libraries/LogBox/LogBox').default.install();
+@@ -53,4 +82,6 @@ export default function setUpDefaltReactNativeEnvironment(
+   ) {
+     require('./setUpMutationObserver').default();
+   }
++
++  initialized = true;
+ }
+\ No newline at end of file

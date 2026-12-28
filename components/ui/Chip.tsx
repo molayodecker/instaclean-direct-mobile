@@ -23,25 +23,22 @@ export function Chip({ label, active, onPress }: ChipProps) {
 
 const styles = StyleSheet.create({
   chip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: theme.radius.pill,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: theme.radius.md,
     backgroundColor: theme.colors.chipInactive,
     marginRight: theme.spacing.sm,
   },
   active: {
-    borderColor: theme.colors.accent,
-    backgroundColor: 'rgba(245, 197, 24, 0.08)',
+    backgroundColor: theme.colors.text,
   },
   text: {
     color: theme.colors.textMuted,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '500',
   },
   activeText: {
-    color: theme.colors.accent,
+    color: theme.colors.accentText,
     fontWeight: '600',
   },
 });

@@ -6,6 +6,7 @@ import {
   fetchMe,
   isStaffUser,
   loginWithPassword,
+  loginWithOAuth,
   MithrilApiError,
   persistSession,
   requestPhoneOtp,
@@ -22,6 +23,7 @@ type AuthContextValue = {
   user: MithrilUser | null;
   accessToken: string | null;
   signInWithEmail: (email: string, password: string) => Promise<void>;
+  signInWithOAuth: (provider: 'google' | 'facebook' | 'apple', token: string) => Promise<void>;
   requestOtp: (phone: string) => Promise<void>;
   verifyOtp: (phone: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
@@ -91,6 +93,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [applySession]);
 
+  const signInWithOAuth = useCallback(
+    async (provider: 'google' | 'facebook' | 'apple', token: string) => {
+      try {
+        const session = await loginWithOAuth(provider, token);
+        await applySession(session);
+      } catch (error) {
+        if (error instanceof MithrilApiError) {
+          throw new Error(authErrorMessage(error.code));
+        }
+        throw new Error(authErrorMessage('login_failed'));
+      }
+    },
+    [applySession],
+  );
+
   const requestOtp = useCallback(async (phone: string) => {
     try {
       await requestPhoneOtp(phone);
@@ -130,11 +147,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user,
       accessToken,
       signInWithEmail,
+      signInWithOAuth,
       requestOtp,
       verifyOtp,
       signOut,
     }),
-    [isReady, user, accessToken, signInWithEmail, requestOtp, verifyOtp, signOut],
+    [isReady, user, accessToken, signInWithEmail, signInWithOAuth, requestOtp, verifyOtp, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

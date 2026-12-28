@@ -17,7 +17,11 @@ import { theme } from '@/constants/theme';
 
 type Tab = 'roster' | 'applications' | 'drafts';
 
-export default function WorkersScreen() {
+type WorkersScreenProps = {
+  showBack?: boolean;
+};
+
+export default function WorkersScreen({ showBack = true }: WorkersScreenProps) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('roster');
   const [search, setSearch] = useState('');
@@ -37,7 +41,11 @@ export default function WorkersScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="Workers" showBack right={<ScreenHeaderActions icon="refresh" onPress={refetch} />} />
+      <ScreenHeader
+        title="Workers"
+        showBack={showBack}
+        right={<ScreenHeaderActions icon="refresh" onPress={refetch} />}
+      />
       <AdminOnly>
         <View style={styles.chips}>
           <Chip label="Roster" active={tab === 'roster'} onPress={() => setTab('roster')} />

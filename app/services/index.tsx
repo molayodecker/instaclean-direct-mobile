@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { AppIcon } from '@/components/ui/AppIcon';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -60,7 +60,7 @@ export default function ServicesScreen() {
       {visible.map((s) => (
         <Pressable key={s.id} style={styles.row} onPress={() => router.push(`/services/${s.id}`)}>
           <View style={styles.iconBox}>
-            <Ionicons name="sparkles-outline" size={20} color={theme.colors.primary} />
+            <AppIcon name="sparkles" size={20} color={theme.colors.primary} />
           </View>
           <View style={styles.main}>
             <AppText variant="subtitle">{s.name}</AppText>

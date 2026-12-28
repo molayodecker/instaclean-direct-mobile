@@ -23,7 +23,11 @@ function newIdempotencyKey() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
-export default function BillingScreen() {
+type BillingScreenProps = {
+  showBack?: boolean;
+};
+
+export default function BillingScreen({ showBack = true }: BillingScreenProps) {
   const [tab, setTab] = useState<Tab>('requests');
   const invoices = useAdminBillingInvoices(1);
   const advices = useAdminPaymentAdvices(1);
@@ -39,7 +43,7 @@ export default function BillingScreen() {
     <Screen>
       <ScreenHeader
         title="Billing"
-        showBack
+        showBack={showBack}
         right={<ScreenHeaderActions icon="refresh" onPress={refetchAll} />}
       />
       <AdminOnly>

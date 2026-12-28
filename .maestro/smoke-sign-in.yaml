@@ -1,0 +1,11 @@
+appId: com.mdecker84.instaclean-direct-mobile
+---
+- stopApp
+- runFlow:
+    file: subflows/connect-dev-client.yaml
+- extendedWaitUntil:
+    visible:
+      text: "Operations"
+    timeout: 120000
+- assertVisible:
+    id: "admin-sign-in-screen"

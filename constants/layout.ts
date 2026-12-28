@@ -2,12 +2,15 @@
 export const layout = {
   tabletMinWidth: 768,
   largeTabletMinWidth: 1024,
-  /** Primary admin content column on iPad */
-  contentMaxWidth: 720,
-  /** Dashboards / More menu on 12.9" iPad */
-  wideContentMaxWidth: 980,
-  /** Sign-in and narrow forms */
+  /** Primary content column on iPad — same layout as phone, slightly wider */
+  contentMaxWidth: 560,
+  /** Large iPad (More grid, etc.) */
+  wideContentMaxWidth: 600,
+  /** Sign-in on phone */
   formMaxWidth: 440,
+  /** Same layout as phone sign-in, scaled up on iPad */
+  formMaxWidthTablet: 520,
+  formMaxWidthLargeTablet: 560,
   /** WhatsApp thread reading width */
   chatMaxWidth: 640,
 } as const;

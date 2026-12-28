@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { AppIcon } from '@/components/ui/AppIcon';
 import { useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { Screen } from '@/components/ui/Screen';
@@ -24,7 +24,7 @@ export default function ServiceAreasScreen() {
     <Screen>
       <ScreenHeader title="Service areas" showBack />
       <View style={styles.search}>
-        <Ionicons name="search" size={18} color={theme.colors.textDim} />
+        <AppIcon name="search" size={18} color={theme.colors.textDim} />
         <TextInput
           placeholder="Search areas"
           placeholderTextColor={theme.colors.textDim}
@@ -42,7 +42,7 @@ export default function ServiceAreasScreen() {
       {visible.map((a) => (
         <View key={a.id} style={styles.row}>
           <View style={styles.iconBox}>
-            <Ionicons name="location-outline" size={20} color={theme.colors.primary} />
+            <AppIcon name="map-point" size={20} color={theme.colors.primary} />
           </View>
           <View style={styles.main}>
             <AppText variant="subtitle">{a.name}</AppText>
